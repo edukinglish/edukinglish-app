@@ -428,6 +428,20 @@
     </div>
   </div>
 
+  <!-- VISOR INTEGRADO A PANTALLA COMPLETA (para juegos y repositorios sin mostrar barra de GitHub) -->
+  <div id="appViewerModal" class="fixed inset-0 z-50 bg-slate-950 hidden flex-col">
+    <div class="bg-brandBlue text-white px-4 py-3 flex items-center justify-between gap-3 shadow-md shrink-0">
+      <button onclick="closeAppViewer()" class="bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors">
+        <span>←</span> Volver
+      </button>
+      <div id="appViewerTitle" class="font-display font-bold text-sm sm:text-base truncate flex-1 text-center">EduKinglish</div>
+      <button onclick="openViewerExternal()" title="Abrir en pestaña nueva" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-full cursor-pointer transition-colors shrink-0">
+        ↗
+      </button>
+    </div>
+    <iframe id="appViewerFrame" src="" class="w-full flex-1 border-0 bg-white" allow="microphone; camera; autoplay; fullscreen"></iframe>
+  </div>
+
   <!-- Toast de notificaciones -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
@@ -630,14 +644,45 @@
         showToast(`Configura el enlace de ${label || 'este recurso'} en tu Google Sheet.`);
         return;
       }
-      window.open(url, '_blank', 'noopener,noreferrer');
+      // Los sitios que no permiten abrirse dentro de iframe se abren en su app externa
+      const forceExternal = /meet\.google\.com|wa\.me|whatsapp\.com|facebook\.com|instagram\.com|tiktok\.com|youtube\.com|paypal\.com|stripe\.com|mercadopago\.com/i.test(url);
+      if (forceExternal) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        openAppViewer(url, label || 'EduKinglish');
+      }
     }
 
-    function openSocialLink(configKey, fallbackUrl, event) {
-      if (event) event.preventDefault();
-      const url = (configMap[configKey] || fallbackUrl || '').trim();
-      if (url) {
+    let currentViewerUrl = '';
+    function openAppViewer(url, title) {
+      const modal = document.getElementById('appViewerModal');
+      const frame = document.getElementById('appViewerFrame');
+      const titleEl = document.getElementById('appViewerTitle');
+      if (!modal || !frame) {
         window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      currentViewerUrl = url;
+      if (titleEl) titleEl.textContent = title || 'EduKinglish';
+      frame.src = url;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAppViewer() {
+      const modal = document.getElementById('appViewerModal');
+      const frame = document.getElementById('appViewerFrame');
+      if (frame) frame.src = '';
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      currentViewerUrl = '';
+    }
+
+    function openViewerExternal() {
+      if (currentViewerUrl) {
+        window.open(currentViewerUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -689,7 +734,7 @@
         showToast('Agrega link_speaking_hub en la pestaña Config para invitados.');
         return;
       }
-      window.open(url, '_blank', 'noopener,noreferrer');
+      openExternal(url, 'Speaking Hub');
     }
 
     function openSpeakingHubSmart() {
