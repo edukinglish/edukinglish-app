@@ -69,27 +69,27 @@
     <div class="watermark-text text-[22vw] -mb-8 text-right -mr-4">Inglés</div>
   </div>
 
-  <!-- Barra superior FIJA: Logo embebido + Iniciar sesión / Registrarse + Redes sociales -->
+  <!-- Barra superior FIJA: Logo + Iniciar sesión / Registrarse + Redes sociales (tamaño cómodo para celular) -->
   <header class="sticky top-0 z-40 bg-brandBlue/95 backdrop-blur-md border-b border-white/20 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col gap-3.5">
       <!-- Fila 1: Logo + Acciones -->
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Cápsula del Logo fijo (usa ./logo.png local con respaldo SVG si aún no se sube) -->
-        <button onclick="switchTab('inicio')" class="bg-white rounded-full px-3.5 sm:px-4 py-1.5 shadow flex items-center gap-2 shrink-0 cursor-pointer focus:outline-none overflow-hidden">
-          <img src="./logo.png" alt="EduKinglish" class="h-7 sm:h-8 w-auto object-contain rounded-full" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden flex items-center gap-2">
+        <button onclick="switchTab('inicio')" class="bg-white rounded-full px-4 sm:px-5 py-2 shadow-md flex items-center gap-2.5 shrink-0 cursor-pointer focus:outline-none overflow-hidden min-h-[46px]">
+          <img src="./logo.png" alt="EduKinglish" class="h-8 sm:h-10 w-auto object-contain rounded-full" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden flex items-center gap-2.5">
             <!-- Estatua de la Libertad (SVG inline) -->
-            <svg class="w-5 h-6 text-[#1E4F9A] shrink-0" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-6 h-7 text-[#1E4F9A] shrink-0" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2v3M8 4l2 2M16 4l-2 2M6 8l3 1M18 8l-3 1" />
               <path d="M9 12a3 3 0 0 1 6 0v3H9v-3z" />
               <path d="M7 25l2-10h6l2 10" />
               <path d="M5 10l4 3M19 10l-4 3" />
             </svg>
             <span class="text-[#1E4F9A]/50 font-light">|</span>
-            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#C85A32]">EduKinglish</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#C85A32]">EduKinglish</span>
             <span class="text-[#1E4F9A]/50 font-light">|</span>
             <!-- Big Ben (SVG inline) -->
-            <svg class="w-4 h-6 text-[#1E4F9A] shrink-0" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-5 h-7 text-[#1E4F9A] shrink-0" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 2L6 9h8L10 2z" />
               <rect x="6" y="9" width="8" height="8" rx="1" />
               <circle cx="10" cy="13" r="2.2" />
@@ -99,43 +99,43 @@
         </button>
 
         <!-- Acciones: Instalar App + Admin oculto + Registrarse (WhatsApp) + Iniciar sesión / Salir -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <button id="installAppBtn" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-500 text-slate-900 transition-colors cursor-pointer text-[11px] font-extrabold shadow">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 ml-auto">
+          <button id="installAppBtn" onclick="installPWA()" class="hidden px-3.5 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-500 text-slate-900 transition-colors cursor-pointer text-xs sm:text-sm font-extrabold shadow-md min-h-[42px]">
             📲 Instalar
           </button>
-          <div id="adminControls" class="hidden items-center gap-1.5">
-            <button onclick="loadFromSheets(true)" title="Recargar datos desde Google Sheets" class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer flex items-center gap-1 text-[11px] font-bold text-white">
-              <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <div id="adminControls" class="hidden items-center gap-2">
+            <button onclick="loadFromSheets(true)" title="Recargar datos desde Google Sheets" class="px-3 py-2.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer flex items-center gap-1 text-xs font-bold text-white min-h-[42px]">
+              <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             </button>
-            <span id="syncDot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-white/30" title="Estado de conexión"></span>
+            <span id="syncDot" class="inline-block w-3 h-3 rounded-full bg-amber-300 ring-2 ring-white/30" title="Estado de conexión"></span>
           </div>
-          <button id="registerBtn" onclick="registerViaWhatsApp()" class="px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white transition-colors cursor-pointer text-[11px] sm:text-xs font-extrabold shadow whitespace-nowrap">
+          <button id="registerBtn" onclick="registerViaWhatsApp()" class="px-4 sm:px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white transition-colors cursor-pointer text-xs sm:text-sm font-extrabold shadow-md whitespace-nowrap min-h-[42px]">
             Registrarse
           </button>
-          <button id="logoutBtn" onclick="logout()" title="Cambiar de alumno / Cerrar sesión" class="px-3 py-1.5 rounded-full bg-white text-brandBlue hover:bg-blue-50 transition-colors cursor-pointer text-[11px] sm:text-xs font-extrabold shadow whitespace-nowrap">
+          <button id="logoutBtn" onclick="logout()" title="Cambiar de alumno / Cerrar sesión" class="px-4 sm:px-5 py-2.5 rounded-full bg-white text-brandBlue hover:bg-blue-50 transition-colors cursor-pointer text-xs sm:text-sm font-extrabold shadow-md whitespace-nowrap min-h-[42px]">
             Iniciar sesión
           </button>
         </div>
       </div>
 
-      <!-- Fila 2: Íconos de redes sociales + eslogan compacto -->
-      <div class="flex items-center justify-between gap-2 text-white/90 text-[11px]">
+      <!-- Fila 2: Íconos de redes sociales más grandes y espaciados + eslogan -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-white/90 text-xs">
         <span class="hidden sm:inline font-medium">Inglés fácil de entender, fácil de aprender.</span>
-        <div class="flex items-center gap-2 ml-auto">
-          <a href="https://www.facebook.com/Edukinglish/" onclick="openSocialLink('link_facebook', 'https://www.facebook.com/Edukinglish/', event)" aria-label="Facebook" title="Facebook" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        <div class="flex items-center justify-center sm:justify-end gap-3 w-full sm:w-auto">
+          <a href="https://www.facebook.com/Edukinglish/" onclick="openSocialLink('link_facebook', 'https://www.facebook.com/Edukinglish/', event)" aria-label="Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
           </a>
-          <a href="https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==" onclick="openSocialLink('link_instagram', 'https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==', event)" aria-label="Instagram" title="Instagram" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          <a href="https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==" onclick="openSocialLink('link_instagram', 'https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==', event)" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@edukinglish" onclick="openSocialLink('link_tiktok', 'https://www.tiktok.com/@edukinglish', event)" aria-label="TikTok" title="TikTok" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          <a href="https://www.tiktok.com/@edukinglish" onclick="openSocialLink('link_tiktok', 'https://www.tiktok.com/@edukinglish', event)" aria-label="TikTok" title="TikTok" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
           </a>
-          <a href="https://www.youtube.com/@Edukinglish" onclick="openSocialLink('link_youtube', 'https://www.youtube.com/@Edukinglish', event)" aria-label="YouTube" title="YouTube" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <a href="https://www.youtube.com/@Edukinglish" onclick="openSocialLink('link_youtube', 'https://www.youtube.com/@Edukinglish', event)" aria-label="YouTube" title="YouTube" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
-          <a href="https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y" onclick="openSocialLink('link_whatsapp_channel', 'https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y', event)" aria-label="Canal de WhatsApp" title="Canal de WhatsApp" class="w-7 h-7 rounded-full bg-emerald-500/80 hover:bg-emerald-500 flex items-center justify-center transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          <a href="https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y" onclick="openSocialLink('link_whatsapp_channel', 'https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y', event)" aria-label="Canal de WhatsApp" title="Canal de WhatsApp" class="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-600 flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
           </a>
         </div>
       </div>
@@ -186,6 +186,9 @@
 
     <!-- VISTA: INICIO -->
     <section id="tab-inicio" class="tab-view space-y-5">
+      <!-- Banner de Anuncios y Recordatorios (visible SOLO cuando el alumno ha iniciado sesión) -->
+      <div id="announcementsContainer" class="hidden"></div>
+
       <!-- Sección: Tu Espacio EduKinglish (5 botones circulares grandes incluyendo Speaking Hub) -->
       <div class="pt-1 pb-2">
         <h3 class="font-display font-bold text-white text-xl sm:text-2xl mb-4">Tu Espacio EduKinglish</h3>
@@ -377,9 +380,9 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5 relative">
       <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600 cursor-pointer">✕</button>
       <div class="font-display font-bold text-3xl text-brandCoral">EduKinglish Hub</div>
-      <p class="text-slate-600 text-sm">Ingresa tu código de alumno para desbloquear tu nivel, clases en vivo y estrellas.</p>
+      <p class="text-slate-600 text-sm">Ingresa tu código o ID de alumno para desbloquear tu nivel, clases en vivo y estrellas.</p>
       <div class="space-y-3 text-left">
-        <label class="block text-xs font-bold uppercase text-slate-500">Código de acceso</label>
+        <label class="block text-xs font-bold uppercase text-slate-500">Código o ID de acceso</label>
         <input id="loginCodeInput" type="text" placeholder="Ej. EDU-001" class="w-full border-2 border-slate-200 focus:border-brandBlue outline-none rounded-2xl px-4 py-3 font-bold text-slate-800 uppercase" />
         <p id="loginError" class="text-xs font-bold text-rose-600 hidden"></p>
       </div>
@@ -429,154 +432,93 @@
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
+    // Hoja principal Edukinglish_App_DB
     const SHEET_ID = '1IBQGwMQRMq01k-1mWzT9RS0jbMtmrZmjVpvufSIyggc';
-    const TABS = ['Config', 'Niveles', 'Alumnos', 'Ejercicios', 'Vocabulario', 'Arcade_Material', 'Tienda'];
+    // Hoja secundaria de registro general (opcional, respaldo por columna ID)
+    const REGISTRO_SHEET_ID = '1YpOLXpunGJKru0m0GjTPxQx1vDIb-vGgk23UdZDTIFw';
+    const TABS = ['Config', 'Niveles', 'Alumnos', 'Ejercicios', 'Vocabulario', 'Arcade_Material', 'Tienda', 'Anuncios'];
 
-    const FALLBACK_DB = {
-      Config: [
-        { Clave: 'logo_url', Valor: '' },
-        { Clave: 'img_inicio', Valor: '' },
-        { Clave: 'img_ruta', Valor: '' },
-        { Clave: 'img_arcade', Valor: '' },
-        { Clave: 'img_tienda', Valor: '' },
-        { Clave: 'img_speaking', Valor: '' },
-        { Clave: 'link_speaking_hub', Valor: '' },
-        { Clave: 'link_tdc', Valor: '' },
-        { Clave: 'link_paypal', Valor: '' },
-        { Clave: 'banco_clabe', Valor: '' },
-        { Clave: 'banco_nombre', Valor: '' },
-        { Clave: 'whatsapp_admin', Valor: '' }
-      ],
+    // Íconos locales en tu repositorio de GitHub
+    const LOCAL_BUTTON_ICONS = {
+      inicio: './inicio_icon.jpeg',
+      ruta: './route_icon.jpeg',
+      arcade: './games_icon.jpeg',
+      tienda: './rewards_icon.jpeg',
+      speaking: './speaking_icon.jpeg'
+    };
+
+    const CHAR_EMOJIS = {
+      A1: '🐶',
+      A2: '🌙',
+      B1: '👑',
+      B2: '🧭'
+    };
+
+    let DB = {
+      Config: [],
       Niveles: [
-        { id_nivel: 'A1', nombre_nivel: 'A1 - Explorers', personaje: 'Dogito', img_personaje: '', horario: 'Lun y Mié 4:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
-        { id_nivel: 'A2', nombre_nivel: 'A2 - Detectives', personaje: 'Mooney', img_personaje: '', horario: 'Mar y Jue 5:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
-        { id_nivel: 'B1', nombre_nivel: 'B1 - Leaders', personaje: 'Kingly', img_personaje: '', horario: 'Lun y Mié 6:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
-        { id_nivel: 'B2', nombre_nivel: 'B2 - Pathfinders', personaje: 'Pathfinders', img_personaje: '', horario: 'Mar y Jue 8:30 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' }
+        { id_nivel: 'A1', nombre_nivel: 'A1 - Explorers', personaje: 'Dogito', img_personaje: '', horario: 'Lun y Mié 4:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', link_speaking_hub: '', activo: 'SI' },
+        { id_nivel: 'A2', nombre_nivel: 'A2 - Detectives', personaje: 'Mooney', img_personaje: '', horario: 'Mar y Jue 5:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', link_speaking_hub: '', activo: 'SI' },
+        { id_nivel: 'B1', nombre_nivel: 'B1 - Leaders', personaje: 'Kingly', img_personaje: '', horario: 'Lun y Mié 6:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', link_speaking_hub: '', activo: 'SI' },
+        { id_nivel: 'B2', nombre_nivel: 'B2 - Pathfinders', personaje: 'Kai', img_personaje: '', horario: 'Mar y Jue 8:30 PM', link_meet: '', link_slides: '', link_grabaciones: '', link_speaking_hub: '', activo: 'SI' }
       ],
-      Alumnos: [
-        { codigo_acceso: 'EDU-001', nombre: 'Alumno Demo Activo', id_nivel: 'A1', estatus_pago: 'ACTIVO', estrellas_kingcoins: '120', racha_dias: '5' },
-        { codigo_acceso: 'EDU-002', nombre: 'Alumno Demo Pendiente', id_nivel: 'A2', estatus_pago: 'PENDIENTE', estrellas_kingcoins: '40', racha_dias: '1' }
-      ],
-      Ejercicios: [
-        { id: '1', id_nivel: 'A1', titulo: 'Saludos básicos', pregunta: '¿Cómo se dice "Buenos días" en inglés?', opcion_a: 'Good night', opcion_b: 'Good morning', opcion_c: 'Good afternoon', respuesta_correcta: 'Good morning', estrellas: '10', es_exclusivo: 'NO' },
-        { id: '2', id_nivel: 'A1', titulo: 'Verbo To Be', pregunta: 'She ___ my best friend.', opcion_a: 'am', opcion_b: 'is', opcion_c: 'are', respuesta_correcta: 'is', estrellas: '10', es_exclusivo: 'NO' },
-        { id: '3', id_nivel: 'A1', titulo: 'Pronombres', pregunta: '___ are playing soccer in the park.', opcion_a: 'He', opcion_b: 'She', opcion_c: 'They', respuesta_correcta: 'They', estrellas: '10', es_exclusivo: 'SI' }
-      ],
-      Vocabulario: [
-        { id_nivel: 'A1', categoria: 'Saludos', ingles: 'Hello', espanol: 'Hola', ejemplo: 'Hello, how are you?' },
-        { id_nivel: 'A1', categoria: 'Verbos', ingles: 'To play', espanol: 'Jugar', ejemplo: 'Kids like to play outside.' }
-      ],
-      Arcade_Material: [
-        { titulo: 'Edukinglish Quest', tipo: 'JUEGO', id_nivel: 'A1', url_recurso: '', es_exclusivo: 'NO' },
-        { titulo: 'Moneypoly', tipo: 'JUEGO', id_nivel: 'A2', url_recurso: '', es_exclusivo: 'SI' }
-      ],
-      Tienda: [
-        { id: '1', premio: 'Insignia Explorador Dorado', costo_estrellas: '50', descripcion: 'Insignia digital para tu perfil de alumno', disponible: 'SI' },
-        { id: '2', premio: 'Pista Extra en Arcade', costo_estrellas: '30', descripcion: 'Desbloquea una ayuda en los minijuegos', disponible: 'SI' }
-      ]
+      Alumnos: [],
+      Ejercicios: [],
+      Vocabulario: [],
+      Arcade_Material: [],
+      Tienda: [],
+      Anuncios: []
     };
 
-    let DB = JSON.parse(JSON.stringify(FALLBACK_DB));
-    let CONFIG = {};
-    let currentUser = null;
-    let selectedLevel = 'A1';
+    let registroAlumnos = [];
+    let configMap = {};
+    let currentUser = {
+      isGuest: true,
+      nombre: 'Invitado',
+      codigo_acceso: '',
+      id_nivel: 'A1',
+      estatus_pago: 'INVITADO',
+      estrellas_kingcoins: 0,
+      racha_dias: 1
+    };
+    let selectedLevelId = 'A1';
     let completedExercises = new Set();
+    let deferredPrompt = null;
 
-    function driveToDirectUrl(url) {
-      if (!url) return '';
-      const trimmed = url.trim();
-      if (!trimmed) return '';
-      // Extrae el ID de Google Drive desde formatos /d/ID/ o ?id=ID
-      let id = '';
-      const m1 = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m1) id = m1[1];
-      else if (m2) id = m2[1];
-      // Usa el endpoint thumbnail de Drive (evita el bloqueo actual de uc?export=view)
-      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : trimmed;
+    // Utilidades
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
     }
 
-    function buildConfigMap() {
-      CONFIG = {};
-      (DB.Config || []).forEach(r => {
-        const key = (r.Clave || r.clave || '').trim().toLowerCase();
-        const val = (r.Valor || r.valor || '').trim();
-        if (key) CONFIG[key] = val;
-      });
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i], next = text[i + 1];
-        if (c === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (c === '"') { inQuotes = !inQuotes; }
-        else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
-        else if ((c === '\n' || c === '\r') && !inQuotes) {
-          if (c === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(v => v !== '')) rows.push(row);
-          row = []; cell = '';
-        } else { cell += c; }
-      }
-      if (cell !== '' || row.length > 0) {
-        row.push(cell.trim());
-        if (row.some(v => v !== '')) rows.push(row);
-      }
-      if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.trim());
-      return rows.slice(1).map(r => {
-        const obj = {};
-        headers.forEach((h, idx) => obj[h] = (r[idx] !== undefined ? r[idx] : '').trim());
-        return obj;
-      });
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
-    window.loadFromSheets = async function(isManual = false) {
-      const syncIcon = document.getElementById('syncIcon');
-      const syncDot = document.getElementById('syncDot');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
-      if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-amber-300 ring-2 ring-white/30';
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
 
-      try {
-        const results = await Promise.all(
-          TABS.map(async tab => {
-            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-            const res = await fetch(url, { cache: 'no-store' });
-            if (!res.ok) throw new Error(tab);
-            return { tab, data: parseCSV(await res.text()) };
-          })
-        );
-        results.forEach(({ tab, data }) => {
-          if (data && data.length > 0) DB[tab] = data;
-        });
-        buildConfigMap();
-        applyConfigImages();
-        renderAll();
-        if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white/30';
-        if (isManual) showToast('Datos actualizados desde Google Sheets ✓');
-      } catch (e) {
-        if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-rose-400 ring-2 ring-white/30';
-        if (isManual) showToast('No se pudo conectar al Sheet. Verifica permiso de Lector.');
-      } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
-      }
-    };
-
-    function isActiveMember() {
-      return currentUser && (currentUser.estatus_pago || '').toUpperCase() === 'ACTIVO';
-    }
-
-    function getCurrentLevelObj() {
-      return (DB.Niveles || []).find(l => l.id_nivel === selectedLevel) || DB.Niveles[0];
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
+        const isCurrent = btn.getAttribute('data-tab') === tab;
+        if (isCurrent) {
           btn.className = 'nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer bg-white text-brandBlue shadow whitespace-nowrap';
         } else {
           btn.className = 'nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-white hover:bg-white/15 whitespace-nowrap';
@@ -584,77 +526,416 @@
       });
     }
 
-    function renderAll() {
-      if (!currentUser) return;
-      const lvl = getCurrentLevelObj();
-      const active = isActiveMember();
+    function getFieldValue(obj, keys) {
+      if (!obj) return '';
+      const normalized = {};
+      Object.keys(obj).forEach(k => {
+        normalized[k.trim().toLowerCase()] = obj[k];
+      });
+      for (const k of keys) {
+        const val = normalized[k.trim().toLowerCase()];
+        if (val !== undefined && val !== null && String(val).trim() !== '') {
+          return String(val).trim();
+        }
+      }
+      return '';
+    }
 
-      document.getElementById('headerCoins').textContent = currentUser.estrellas;
-      document.getElementById('dashCoins').textContent = currentUser.estrellas;
-      document.getElementById('storeCoins').textContent = currentUser.estrellas;
-      document.getElementById('headerStreak').textContent = currentUser.racha;
-      document.getElementById('dashStreak').textContent = currentUser.racha;
-      document.getElementById('heroStudentName').textContent = currentUser.nombre;
-      document.getElementById('heroLevelPill').textContent = lvl.nombre_nivel;
-      document.getElementById('quickBarLevelName').textContent = lvl.nombre_nivel;
-      document.getElementById('heroLevelDesc').innerHTML = `Nivel: <strong class="text-slate-900">${lvl.nombre_nivel}${lvl.personaje ? ` (${lvl.personaje})` : ''}</strong> • Horario: ${lvl.horario || 'Por confirmar'}`;
+    function driveToDirectUrl(url) {
+      if (!url) return '';
+      const str = String(url).trim();
+      const match1 = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const match2 = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const id = (match1 && match1[1]) || (match2 && match2[1]);
+      if (id && str.includes('drive.google.com')) {
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+      }
+      return str;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else if (ch !== '\r') {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1)
+        .filter(r => r.some(c => c && c.trim() !== ''))
+        .map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (r[idx] || '').trim();
+          });
+          return obj;
+        });
+    }
+
+    function buildConfigMap() {
+      configMap = {};
+      (DB.Config || []).forEach(row => {
+        const k = getFieldValue(row, ['clave', 'key', 'nombre']).toLowerCase();
+        const v = getFieldValue(row, ['valor', 'value', 'url']);
+        if (k) configMap[k] = v;
+      });
+    }
+
+    function isActiveMember() {
+      if (!currentUser || currentUser.isGuest) return false;
+      const st = String(currentUser.estatus_pago || '').trim().toUpperCase();
+      return st === 'ACTIVO' || st === 'PAGADO' || st === 'VIP';
+    }
+
+    function getCurrentLevelObj() {
+      const levels = DB.Niveles || [];
+      return levels.find(l => getFieldValue(l, ['id_nivel']).toUpperCase() === selectedLevelId.toUpperCase()) || levels[0] || {
+        id_nivel: 'A1', nombre_nivel: 'A1 - Explorers', personaje: 'Dogito', horario: 'Lun y Mié 4:00 PM'
+      };
+    }
+
+    function openExternal(url, label) {
+      if (!url) {
+        showToast(`Configura el enlace de ${label || 'este recurso'} en tu Google Sheet.`);
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSocialLink(configKey, fallbackUrl, event) {
+      if (event) event.preventDefault();
+      const url = (configMap[configKey] || fallbackUrl || '').trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function registerViaWhatsApp() {
+      const rawPhone = (configMap.whatsapp_admin || '5212211036266').replace(/\D/g, '');
+      const text = encodeURIComponent('¡Hola! Quiero registrarme en EduKinglish Hub para conocer los horarios e inscribirme.');
+      window.open(`https://wa.me/${rawPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openPaymentLink(key, label) {
+      const url = (configMap[key] || '').trim();
+      if (!url) {
+        showToast(`Agrega tu enlace de ${label} en la pestaña Config del Sheet.`);
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyClabe() {
+      const clabe = (document.getElementById('payClabe')?.textContent || '').trim();
+      if (!clabe || clabe === 'Configurar en Sheet') {
+        showToast('Agrega tu CLABE en la pestaña Config.');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = clabe;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('CLABE copiada al portapapeles.');
+      } catch (e) {
+        showToast('No se pudo copiar la CLABE.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function sendWhatsAppReceipt() {
+      const rawPhone = (configMap.whatsapp_admin || '5212211036266').replace(/\D/g, '');
+      const name = currentUser.nombre || 'Alumno';
+      const code = currentUser.codigo_acceso || 'Sin código';
+      const text = encodeURIComponent(`¡Hola! Adjunto mi comprobante de pago para activar mi cuenta en EduKinglish Hub.\nNombre: ${name}\nCódigo/ID: ${code}`);
+      window.open(`https://wa.me/${rawPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSpeakingHubRepo() {
+      const url = (configMap.link_speaking_hub || '').trim();
+      if (!url) {
+        showToast('Agrega link_speaking_hub en la pestaña Config para invitados.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSpeakingHubSmart() {
+      if (isActiveMember()) {
+        // Usa la nueva columna link_speaking_hub de la pestaña Niveles (diferente de link_meet)
+        handleLevelResource('link_speaking_hub', 'Speaking Hub (Sesión en vivo)');
+      } else {
+        openSpeakingHubRepo();
+      }
+    }
+
+    function handleLevelResource(fieldKey, label) {
+      if (!isActiveMember()) {
+        showToast(`Activa tu cuenta para acceder a ${label}.`);
+        openModal('paymentModal');
+        return;
+      }
+      const lvl = getCurrentLevelObj();
+      const url = getFieldValue(lvl, [fieldKey]);
+      if (!url) {
+        showToast(`Aún no se ha configurado "${fieldKey}" para ${lvl.id_nivel} en tu Sheet.`);
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function setButtonImage(imgId, emojiId, srcUrl) {
+      const img = document.getElementById(imgId);
+      const emoji = document.getElementById(emojiId);
+      if (!img || !emoji) return;
+      if (!srcUrl) {
+        img.classList.add('hidden');
+        emoji.classList.remove('hidden');
+        return;
+      }
+      img.onload = () => {
+        img.classList.remove('hidden');
+        emoji.classList.add('hidden');
+      };
+      img.onerror = () => {
+        img.classList.add('hidden');
+        emoji.classList.remove('hidden');
+      };
+      img.src = srcUrl;
+    }
+
+    function applyButtonIcons() {
+      setButtonImage('btnImgInicio', 'btnEmojiInicio', LOCAL_BUTTON_ICONS.inicio);
+      setButtonImage('btnImgRuta', 'btnEmojiRuta', LOCAL_BUTTON_ICONS.ruta);
+      setButtonImage('btnImgArcade', 'btnEmojiArcade', LOCAL_BUTTON_ICONS.arcade);
+      setButtonImage('btnImgTienda', 'btnEmojiTienda', LOCAL_BUTTON_ICONS.tienda);
+      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', LOCAL_BUTTON_ICONS.speaking);
+    }
+
+    // Autenticación
+    function attemptLogin() {
+      const input = document.getElementById('loginCodeInput');
+      const errEl = document.getElementById('loginError');
+      const code = (input?.value || '').trim().toUpperCase();
+      if (!code) {
+        if (errEl) {
+          errEl.textContent = 'Ingresa tu código o ID de acceso.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // Buscar primero en pestaña Alumnos de Edukinglish_App_DB
+      let found = (DB.Alumnos || []).find(a =>
+        getFieldValue(a, ['codigo_acceso', 'codigo', 'id']).toUpperCase() === code
+      );
+
+      // Respaldo: buscar por ID en la hoja secundaria de registro
+      if (!found && registroAlumnos.length > 0) {
+        const reg = registroAlumnos.find(r =>
+          getFieldValue(r, ['id', 'codigo_acceso', 'codigo']).toUpperCase() === code
+        );
+        if (reg) {
+          found = {
+            codigo_acceso: getFieldValue(reg, ['id', 'codigo_acceso']),
+            nombre: getFieldValue(reg, ['nombre completo del alumno', 'nombre', 'alumno']) || 'Alumno',
+            id_nivel: getFieldValue(reg, ['id_nivel', 'nivel']) || 'A1',
+            estatus_pago: 'PENDIENTE',
+            estrellas_kingcoins: 0,
+            racha_dias: 1
+          };
+        }
+      }
+
+      if (!found) {
+        if (errEl) {
+          errEl.textContent = 'Código no encontrado. Verifica tu ID o entra como Invitado.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      currentUser = {
+        isGuest: false,
+        codigo_acceso: getFieldValue(found, ['codigo_acceso', 'codigo', 'id']).toUpperCase(),
+        nombre: getFieldValue(found, ['nombre', 'nombre completo del alumno']) || 'Alumno',
+        id_nivel: (getFieldValue(found, ['id_nivel', 'nivel']) || 'A1').toUpperCase().slice(0, 2),
+        estatus_pago: getFieldValue(found, ['estatus_pago', 'estatus', 'estado']) || 'PENDIENTE',
+        estrellas_kingcoins: parseInt(getFieldValue(found, ['estrellas_kingcoins', 'estrellas', 'coins']) || '0', 10) || 0,
+        racha_dias: parseInt(getFieldValue(found, ['racha_dias', 'racha']) || '1', 10) || 1
+      };
+      selectedLevelId = currentUser.id_nivel || 'A1';
+      try { localStorage.setItem('ek_user', JSON.stringify(currentUser)); } catch (e) {}
+      closeModal('loginModal');
+      showToast(`¡Bienvenido, ${currentUser.nombre}!`);
+      renderAll();
+    }
+
+    function enterAsGuest() {
+      currentUser = {
+        isGuest: true,
+        nombre: 'Invitado',
+        codigo_acceso: '',
+        id_nivel: selectedLevelId || 'A1',
+        estatus_pago: 'INVITADO',
+        estrellas_kingcoins: 0,
+        racha_dias: 1
+      };
+      try { localStorage.removeItem('ek_user'); } catch (e) {}
+      closeModal('loginModal');
+      renderAll();
+    }
+
+    function logout() {
+      if (currentUser.isGuest) {
+        openModal('loginModal');
+      } else {
+        enterAsGuest();
+        showToast('Sesión cerrada.');
+      }
+    }
+
+    function selectLevel(levelId) {
+      selectedLevelId = levelId;
+      renderAll();
+    }
+
+    // Renderizado
+    function renderAll() {
+      const active = isActiveMember();
+      const lvl = getCurrentLevelObj();
+      const lvlId = getFieldValue(lvl, ['id_nivel']) || 'A1';
+      const lvlName = getFieldValue(lvl, ['nombre_nivel']) || lvlId;
+      const lvlChar = getFieldValue(lvl, ['personaje']) || '';
+      const lvlSchedule = getFieldValue(lvl, ['horario']) || '';
+      const lvlImg = driveToDirectUrl(getFieldValue(lvl, ['img_personaje']));
+
+      // Encabezado y estado
+      const nameEl = document.getElementById('heroStudentName');
+      if (nameEl) nameEl.textContent = currentUser.nombre || 'Invitado';
+
+      const planBadge = document.getElementById('studentPlanBadge');
+      if (planBadge) {
+        if (active) {
+          planBadge.textContent = 'Alumno Activo ✓';
+          planBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-900';
+        } else if (!currentUser.isGuest) {
+          planBadge.textContent = 'Cuenta Pendiente';
+          planBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900';
+        } else {
+          planBadge.textContent = 'Modo Invitado';
+          planBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900';
+        }
+      }
+
+      const headerStatus = document.getElementById('headerStatusBadge');
+      if (headerStatus) {
+        if (active) {
+          headerStatus.textContent = '✓ ACTIVO';
+          headerStatus.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer bg-emerald-400 text-slate-900';
+        } else {
+          headerStatus.textContent = '🔒 Activar cuenta';
+          headerStatus.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer bg-amber-400 text-slate-900';
+        }
+      }
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) logoutBtn.textContent = currentUser.isGuest ? 'Iniciar sesión' : 'Salir';
+
+      const coins = currentUser.estrellas_kingcoins || 0;
+      const streak = currentUser.racha_dias || 0;
+      ['headerCoins', 'dashCoins', 'storeCoins'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = coins;
+      });
+      ['headerStreak', 'dashStreak'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = streak;
+      });
+
+      // Subtítulo de Speaking Hub
+      const subSpk = document.getElementById('btnSubSpeaking');
+      if (subSpk) subSpk.textContent = active ? 'Entrar a sesión en vivo →' : 'Acceso independiente →';
+
+      // Panel de nivel
+      const pill = document.getElementById('heroLevelPill');
+      if (pill) pill.textContent = lvlName;
+      const desc = document.getElementById('heroLevelDesc');
+      if (desc) desc.innerHTML = `Nivel: <strong class="text-slate-900">${lvlName}${lvlChar ? ` (${lvlChar})` : ''}</strong>${lvlSchedule ? ` • Horario: ${lvlSchedule}` : ''}`;
+      const quickBarName = document.getElementById('quickBarLevelName');
+      if (quickBarName) quickBarName.textContent = lvlName;
 
       const charImg = document.getElementById('heroCharImg');
       const charEmoji = document.getElementById('heroCharEmoji');
-      const pUrl = driveToDirectUrl(lvl.img_personaje);
-      if (pUrl) {
-        charImg.src = pUrl;
-        charImg.classList.remove('hidden');
-        charEmoji.classList.add('hidden');
-      } else {
-        const emojis = { A1: '🐶', A2: '🦊', B1: '🦁', B2: '🦅' };
-        charEmoji.textContent = emojis[lvl.id_nivel] || '👑';
-        charImg.classList.add('hidden');
-        charEmoji.classList.remove('hidden');
+      if (charImg && charEmoji) {
+        if (lvlImg) {
+          charImg.onload = () => { charImg.classList.remove('hidden'); charEmoji.classList.add('hidden'); };
+          charImg.onerror = () => { charImg.classList.add('hidden'); charEmoji.classList.remove('hidden'); };
+          charImg.src = lvlImg;
+        } else {
+          charImg.classList.add('hidden');
+          charEmoji.classList.remove('hidden');
+        }
+        charEmoji.textContent = CHAR_EMOJIS[lvlId.toUpperCase()] || '🐶';
       }
 
-      const statusBadge = document.getElementById('headerStatusBadge');
-      const planBadge = document.getElementById('studentPlanBadge');
-      const liveClassBanner = document.getElementById('liveClassBanner');
-      const btnSubSpeaking = document.getElementById('btnSubSpeaking');
-      const meetIconEmoji = document.getElementById('meetIconEmoji');
-      const meetBannerDesc = document.getElementById('meetBannerDesc');
-      const meetActionBtn = document.getElementById('meetActionBtn');
-      if (active) {
-        statusBadge.textContent = '✓ ACTIVO';
-        statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-emerald-400 text-slate-900';
-        planBadge.textContent = '✓ Plan Activo';
-        planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
-        document.getElementById('pendingBanner').classList.add('hidden');
-        if (liveClassBanner) {
-          liveClassBanner.classList.remove('hidden');
-          liveClassBanner.classList.add('flex');
-        }
-        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Sesión en vivo →';
-        if (meetIconEmoji) meetIconEmoji.textContent = '🎥';
-        if (meetBannerDesc) meetBannerDesc.textContent = `Sala de ${lvl.nombre_nivel} • ${lvl.horario || 'Horario regular'}`;
-        if (meetActionBtn) meetActionBtn.textContent = 'Entrar a mi clase en vivo →';
-      } else {
-        statusBadge.textContent = '🔒 Activar cuenta';
-        statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-900';
-        planBadge.textContent = currentUser.isGuest ? 'Modo Invitado' : `Estatus: ${currentUser.estatus_pago}`;
-        planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
-        document.getElementById('pendingBanner').classList.remove('hidden');
-        if (liveClassBanner) {
-          liveClassBanner.classList.add('hidden');
-          liveClassBanner.classList.remove('flex');
-        }
-        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Acceso independiente →';
-        if (meetIconEmoji) meetIconEmoji.textContent = '🔒';
-        if (meetBannerDesc) meetBannerDesc.textContent = 'Disponible solo para alumnos activos.';
-        if (meetActionBtn) meetActionBtn.textContent = '🔒 Desbloquear clase en vivo';
-      }
-
-      document.querySelectorAll('#quickResourcesBar .res-lock-icon').forEach(el => {
-        el.textContent = active ? '→' : '🔒';
+      // Candados en botones de material rápido
+      document.querySelectorAll('.res-lock-icon').forEach(ic => {
+        ic.classList.toggle('hidden', active);
       });
 
+      // Banner de clase en vivo y banner pendiente
+      const liveBanner = document.getElementById('liveClassBanner');
+      if (liveBanner) {
+        liveBanner.classList.toggle('hidden', !active);
+        liveBanner.classList.toggle('flex', active);
+        const meetDesc = document.getElementById('meetBannerDesc');
+        if (meetDesc) meetDesc.textContent = `${lvlName}${lvlSchedule ? ` • ${lvlSchedule}` : ''}`;
+      }
+      const pendingBanner = document.getElementById('pendingBanner');
+      if (pendingBanner) pendingBanner.classList.toggle('hidden', active);
+
+      // Datos bancarios en modal de pago
+      const bankEl = document.getElementById('payBankName');
+      if (bankEl) bankEl.textContent = configMap.banco_nombre || 'Configurar en Sheet';
+      const clabeEl = document.getElementById('payClabe');
+      if (clabeEl) clabeEl.textContent = configMap.banco_clabe || 'Configurar en Sheet';
+
       renderLevelSelector();
+      renderAnnouncementsBanner();
       renderExercises();
       renderVocab();
       renderArcade();
@@ -662,340 +943,292 @@
     }
 
     function renderLevelSelector() {
-      const wrap = document.getElementById('levelSelector');
-      wrap.innerHTML = (DB.Niveles || []).map(l => {
-        const isSel = l.id_nivel === selectedLevel;
-        return `<button onclick="selectLevel('${l.id_nivel}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${isSel ? 'bg-brandBlue text-white shadow' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${l.id_nivel} ${l.personaje || ''}</button>`;
+      const box = document.getElementById('levelSelector');
+      if (!box) return;
+      box.innerHTML = (DB.Niveles || []).map(l => {
+        const id = getFieldValue(l, ['id_nivel']);
+        const charName = getFieldValue(l, ['personaje']) || id;
+        const isSel = id.toUpperCase() === selectedLevelId.toUpperCase();
+        return `<button onclick="selectLevel('${id}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSel ? 'bg-brandBlue text-white border-brandBlue shadow' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${id} ${charName}</button>`;
       }).join('');
     }
 
-    function selectLevel(id) {
-      selectedLevel = id;
-      renderAll();
-    }
+    function renderAnnouncementsBanner() {
+      const container = document.getElementById('announcementsContainer');
+      if (!container) return;
 
-    function setButtonImage(imgId, emojiId, localUrl, fallbackConfigUrl) {
-      const img = document.getElementById(imgId);
-      const emoji = document.getElementById(emojiId);
-      if (!img || !emoji) return;
-      const url = localUrl || driveToDirectUrl(fallbackConfigUrl);
-      if (url) {
-        img.onerror = () => {
-          img.classList.add('hidden');
-          emoji.classList.remove('hidden');
-        };
-        img.src = url;
-        img.classList.remove('hidden');
-        emoji.classList.add('hidden');
-      } else {
-        img.classList.add('hidden');
-        emoji.classList.remove('hidden');
+      // Mostrar únicamente cuando el alumno ha iniciado sesión (no Invitado)
+      if (!currentUser || currentUser.isGuest) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
       }
-    }
 
-    function applyConfigImages() {
-      // Íconos locales directos del repositorio (con respaldo automático al emoji)
-      setButtonImage('btnImgInicio', 'btnEmojiInicio', './inicio_icon.jpeg', CONFIG.img_inicio);
-      setButtonImage('btnImgRuta', 'btnEmojiRuta', './route_icon.jpeg', CONFIG.img_ruta);
-      setButtonImage('btnImgArcade', 'btnEmojiArcade', './games_icon.jpeg', CONFIG.img_arcade);
-      setButtonImage('btnImgTienda', 'btnEmojiTienda', './rewards_icon.jpeg', CONFIG.img_tienda);
-      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', './speaking_icon.jpeg', CONFIG.img_speaking);
+      const activeAds = (DB.Anuncios || []).filter(a => {
+        const estado = getFieldValue(a, ['activo', 'estado', 'status']).toUpperCase();
+        return estado === '' || estado === 'SI' || estado === 'SÍ' || estado === 'ACTIVO';
+      });
 
-      document.getElementById('payBankName').textContent = CONFIG.banco_nombre || 'Configurar en Sheet';
-      document.getElementById('payClabe').textContent = CONFIG.banco_clabe || 'Configurar en Sheet';
-    }
+      container.classList.remove('hidden');
 
-    function openSpeakingHubRepo() {
-      const url = (CONFIG.link_speaking_hub || '').trim();
-      if (url && url.startsWith('http')) {
-        window.open(url, '_blank', 'noopener,noreferrer');
+      if (activeAds.length > 0) {
+        container.innerHTML = `
+          <div class="space-y-3">
+            ${activeAds.map(ad => {
+              const titulo = getFieldValue(ad, ['titulo', 'nombre', 'aviso']) || 'Aviso del día';
+              const imgUrl = driveToDirectUrl(getFieldValue(ad, ['imagen_url', 'imagen', 'img', 'url_imagen']));
+              const linkUrl = getFieldValue(ad, ['link_url', 'link', 'enlace', 'url']);
+              const safeLink = linkUrl.replace(/'/g, "\\'");
+              const safeTitle = titulo.replace(/'/g, "\\'");
+              return `
+                <div ${linkUrl ? `onclick="openExternal('${safeLink}', '${safeTitle}')"` : ''} class="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-white/80 ${linkUrl ? 'cursor-pointer hover:scale-[1.01] transition-transform' : ''}">
+                  ${imgUrl
+                    ? `<img src="${imgUrl}" alt="${titulo}" class="w-full max-h-60 object-cover block" onerror="this.style.display='none'" />`
+                    : ''
+                  }
+                  <div class="px-5 py-3 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-50 to-white">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-xl">📢</span>
+                      <span class="font-display font-bold text-slate-900 text-sm sm:text-base">${titulo}</span>
+                    </div>
+                    ${linkUrl ? `<span class="text-xs font-extrabold text-brandBlue shrink-0">Ver más →</span>` : ''}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
       } else {
-        showToast('Configura link_speaking_hub en la pestaña Config de tu Sheet.');
-      }
-    }
-
-    function openSpeakingHubSmart() {
-      if (isActiveMember()) {
-        // Alumnos de Missions activos entran directo a su sesión en vivo sin doble registro
-        handleLevelResource('link_meet', 'Speaking Hub (Sesión en vivo)');
-      } else {
-        // Invitados van al repositorio independiente de Speaking Hub
-        openSpeakingHubRepo();
+        // Recordatorio motivacional por defecto si aún no hay imágenes en la pestaña Anuncios
+        container.innerHTML = `
+          <div class="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 rounded-3xl p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3 border-2 border-white/70">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+              <span class="text-3xl shrink-0">🔥</span>
+              <div>
+                <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg">¡Reto del día! Mantén tu racha viva</h3>
+                <p class="text-slate-800 text-xs sm:text-sm">Completa al menos un ejercicio en tu Ruta de aprendizaje hoy y suma estrellas.</p>
+              </div>
+            </div>
+            <button onclick="switchTab('ruta')" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow cursor-pointer shrink-0">
+              Ir al reto →
+            </button>
+          </div>`;
       }
     }
 
     function renderExercises() {
       const grid = document.getElementById('exercisesGrid');
       if (!grid) return;
-      const items = (DB.Ejercicios || []).filter(e => e.id_nivel === selectedLevel);
-      if (!items.length) {
-        grid.innerHTML = `<p class="text-slate-500 text-sm">Aún no hay ejercicios cargados para ${selectedLevel}.</p>`;
+      const items = (DB.Ejercicios || []).filter(e => {
+        const lvl = getFieldValue(e, ['id_nivel', 'nivel']).toUpperCase();
+        return !lvl || lvl === selectedLevelId.toUpperCase();
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Aún no hay ejercicios cargados para ${selectedLevelId} en la pestaña <strong>Ejercicios</strong>.</div>`;
         return;
       }
-      grid.innerHTML = items.map(e => {
-        const locked = (e.es_exclusivo || '').toUpperCase() === 'SI' && !isActiveMember();
-        const done = completedExercises.has(String(e.id));
-        const options = [e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean);
+
+      const active = isActiveMember();
+      grid.innerHTML = items.map((ex, idx) => {
+        const exId = getFieldValue(ex, ['id']) || `EX-${idx}`;
+        const titulo = getFieldValue(ex, ['titulo']) || `Ejercicio ${idx + 1}`;
+        const pregunta = getFieldValue(ex, ['pregunta']) || '';
+        const stars = parseInt(getFieldValue(ex, ['estrellas']) || '10', 10) || 10;
+        const exclusivo = getFieldValue(ex, ['es_exclusivo']).toUpperCase() === 'SI';
+        const locked = exclusivo && !active;
+        const done = completedExercises.has(exId);
+        const options = [
+          getFieldValue(ex, ['opcion_a']),
+          getFieldValue(ex, ['opcion_b']),
+          getFieldValue(ex, ['opcion_c'])
+        ].filter(Boolean);
+        const correct = getFieldValue(ex, ['respuesta_correcta']);
+
         return `
-          <div class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 bg-slate-50">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${e.titulo || 'Ejercicio'}</span>
-                <span class="text-xs font-extrabold text-amber-600">⭐ +${e.estrellas || 0}</span>
-              </div>
-              <p class="font-display font-bold text-slate-900 mt-1">${e.pregunta || ''}</p>
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3 ${done ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-bold text-slate-900 text-sm sm:text-base">${titulo}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${done ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-100 text-amber-800'}">
+                ${done ? '✓ Completado' : `⭐ +${stars}`}
+              </span>
             </div>
+            <p class="text-slate-700 text-sm font-medium">${pregunta}</p>
             ${locked
-              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
-              : done
-                ? `<div class="w-full py-2.5 rounded-xl bg-emerald-100 text-emerald-700 text-center text-xs font-extrabold">✓ ¡Completado!</div>`
-                : `<div class="grid grid-cols-1 gap-2">${options.map(opt => {
-                    const safeOpt = String(opt).replace(/'/g, "\\'");
-                    const safeAns = String(e.respuesta_correcta || '').replace(/'/g, "\\'");
-                    return `<button onclick="answerExercise('${String(e.id).replace(/'/g, "\\'")}', '${safeOpt}', '${safeAns}', ${parseInt(e.estrellas || 0, 10)})" class="w-full text-left px-4 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-brandBlue text-sm font-semibold text-slate-800 cursor-pointer transition-colors">${opt}</button>`;
-                  }).join('')}</div>`
+              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-900 text-xs font-extrabold cursor-pointer">🔒 Exclusivo — Activar cuenta</button>`
+              : `<div class="space-y-2">
+                  ${options.map(opt => {
+                    const safeOpt = opt.replace(/'/g, "\\'");
+                    const safeCorr = correct.replace(/'/g, "\\'");
+                    return `<button ${done ? 'disabled' : `onclick="answerExercise('${exId}', '${safeOpt}', '${safeCorr}', ${stars})"`} class="w-full text-left px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 hover:border-brandBlue text-xs sm:text-sm font-semibold text-slate-800 transition-colors cursor-pointer disabled:opacity-60">${opt}</button>`;
+                  }).join('')}
+                </div>`
             }
           </div>`;
       }).join('');
     }
 
-    function answerExercise(id, selected, correct, stars) {
-      if (completedExercises.has(String(id))) return;
-      if (selected.trim().toLowerCase() === correct.trim().toLowerCase()) {
-        completedExercises.add(String(id));
-        currentUser.estrellas += stars;
-        showToast(`¡Correcto! Ganaste ⭐ ${stars} estrellas 🎉`);
+    function answerExercise(exId, chosen, correct, stars) {
+      if (completedExercises.has(exId)) return;
+      if (chosen.trim().toLowerCase() === correct.trim().toLowerCase()) {
+        completedExercises.add(exId);
+        currentUser.estrellas_kingcoins = (currentUser.estrellas_kingcoins || 0) + stars;
+        showToast(`¡Correcto! Ganaste ⭐ +${stars} estrellas.`);
         renderAll();
       } else {
-        showToast('Casi lo logras, ¡inténtalo de nuevo! 💪');
+        showToast('Intenta de nuevo, ¡tú puedes!');
       }
+    }
+
+    function speakWord(word) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta audio de voz.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = 'en-US';
+      window.speechSynthesis.speak(utter);
     }
 
     function renderVocab() {
       const grid = document.getElementById('vocabGrid');
-      const items = (DB.Vocabulario || []).filter(v => v.id_nivel === selectedLevel);
-      if (!items.length) {
-        grid.innerHTML = `<p class="text-slate-500 text-sm">Aún no hay vocabulario cargado para ${selectedLevel}.</p>`;
+      if (!grid) return;
+      const items = (DB.Vocabulario || []).filter(v => {
+        const lvl = getFieldValue(v, ['id_nivel', 'nivel']).toUpperCase();
+        return !lvl || lvl === selectedLevelId.toUpperCase();
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Aún no hay vocabulario para ${selectedLevelId} en la pestaña <strong>Vocabulario</strong>.</div>`;
         return;
       }
-      grid.innerHTML = items.map(v => `
-        <div class="border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-2 bg-slate-50">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[11px] font-bold uppercase text-brandBlue">${v.categoria}</div>
-              <div class="font-display font-bold text-lg text-slate-900">${v.ingles}</div>
-              <div class="text-sm text-slate-600">${v.espanol}</div>
-            </div>
-            <button onclick="speak('${(v.ingles || '').replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer shadow-sm" title="Escuchar">🔊</button>
-          </div>
-          <p class="text-xs italic text-slate-500">"${v.ejemplo || ''}"</p>
-        </div>`).join('');
-    }
 
-    function speak(text) {
-      if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        speechSynthesis.speak(u);
-      }
+      grid.innerHTML = items.map(v => {
+        const eng = getFieldValue(v, ['ingles', 'english', 'palabra']);
+        const esp = getFieldValue(v, ['espanol', 'spanish', 'traduccion']);
+        const cat = getFieldValue(v, ['categoria']);
+        const ej = getFieldValue(v, ['ejemplo', 'example']);
+        const safeEng = eng.replace(/'/g, "\\'");
+        return `
+          <div class="border border-slate-200 bg-slate-50 rounded-2xl p-4 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                ${cat ? `<span class="text-[10px] font-bold uppercase text-brandBlue bg-blue-50 px-2 py-0.5 rounded-full">${cat}</span>` : ''}
+                <div class="font-display font-bold text-lg text-slate-900 mt-1">${eng}</div>
+                <div class="text-sm font-semibold text-slate-600">${esp}</div>
+              </div>
+              <button onclick="speakWord('${safeEng}')" class="w-9 h-9 rounded-full bg-brandBlue text-white flex items-center justify-center shrink-0 cursor-pointer hover:bg-brandBlueDark" title="Escuchar pronunciación">
+                🔊
+              </button>
+            </div>
+            ${ej ? `<p class="text-xs italic text-slate-500 pt-1 border-t border-slate-200">“${ej}”</p>` : ''}
+          </div>`;
+      }).join('');
     }
 
     function renderArcade() {
       const grid = document.getElementById('arcadeGrid');
+      if (!grid) return;
       const items = DB.Arcade_Material || [];
-      grid.innerHTML = items.map(a => {
-        const locked = (a.es_exclusivo || '').toUpperCase() === 'SI' && !isActiveMember();
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Agrega juegos y lecturas en la pestaña <strong>Arcade_Material</strong> de tu Sheet.</div>`;
+        return;
+      }
+      const active = isActiveMember();
+      grid.innerHTML = items.map(it => {
+        const titulo = getFieldValue(it, ['titulo', 'nombre']) || 'Recurso Arcade';
+        const desc = getFieldValue(it, ['descripcion', 'detalle']) || '';
+        const url = getFieldValue(it, ['link_url', 'url', 'link', 'enlace']);
+        const tipo = getFieldValue(it, ['tipo', 'categoria']) || 'Juego';
+        const exclusivo = getFieldValue(it, ['es_exclusivo']).toUpperCase() === 'SI';
+        const locked = exclusivo && !active;
+        const safeUrl = url.replace(/'/g, "\\'");
+        const safeTitle = titulo.replace(/'/g, "\\'");
         return `
-          <div class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 bg-slate-50">
+          <div class="border border-slate-200 bg-slate-50 rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${a.tipo}</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">${a.titulo}</h3>
-              <p class="text-xs text-slate-500">Nivel recomendado: ${a.id_nivel}</p>
+              <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">${tipo}</span>
+              <h3 class="font-display font-bold text-slate-900 text-base mt-2">${titulo}</h3>
+              ${desc ? `<p class="text-xs text-slate-600 mt-1">${desc}</p>` : ''}
             </div>
-            ${locked
-              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
-              : `<button onclick="openExternal('${a.url_recurso || ''}', '${a.titulo.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-brandCoral hover:bg-[#c94c20] text-white text-xs font-bold cursor-pointer">Abrir ${a.tipo === 'JUEGO' ? 'juego' : 'material'} →</button>`
-            }
+            <button onclick="${locked ? "openModal('paymentModal')" : `openExternal('${safeUrl}', '${safeTitle}')`}" class="w-full py-2.5 rounded-xl text-xs font-extrabold cursor-pointer ${locked ? 'bg-amber-400 text-slate-900' : 'bg-brandBlue hover:bg-brandBlueDark text-white'}">
+              ${locked ? '🔒 Exclusivo — Activar cuenta' : 'Abrir →'}
+            </button>
           </div>`;
       }).join('');
     }
 
     function renderStore() {
       const grid = document.getElementById('storeGrid');
-      const items = (DB.Tienda || []).filter(t => (t.disponible || 'SI').toUpperCase() === 'SI');
-      grid.innerHTML = items.map(t => `
-        <div class="border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-50">
-          <div>
-            <div class="text-2xl mb-1">🎁</div>
-            <h3 class="font-display font-bold text-slate-900">${t.premio}</h3>
-            <p class="text-xs text-slate-500 mt-1">${t.descripcion || ''}</p>
-          </div>
-          <button onclick="redeemPrize('${t.premio.replace(/'/g, "\\'")}', ${parseInt(t.costo_estrellas || 0, 10)})" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold cursor-pointer">
-            Canjear por ⭐ ${t.costo_estrellas}
-          </button>
-        </div>`).join('');
-    }
-
-    function redeemPrize(name, cost) {
-      if (currentUser.estrellas < cost) {
-        showToast('Aún no tienes suficientes estrellas para este premio.');
+      if (!grid) return;
+      const items = DB.Tienda || [];
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Agrega recompensas en la pestaña <strong>Tienda</strong> de tu Sheet.</div>`;
         return;
       }
-      currentUser.estrellas -= cost;
+      grid.innerHTML = items.map(it => {
+        const nombre = getFieldValue(it, ['nombre', 'producto', 'titulo']) || 'Premio';
+        const costo = parseInt(getFieldValue(it, ['costo_estrellas', 'costo', 'precio']) || '0', 10) || 0;
+        const icon = getFieldValue(it, ['icono', 'emoji']) || '🎁';
+        const canAfford = (currentUser.estrellas_kingcoins || 0) >= costo;
+        return `
+          <div class="border border-slate-200 bg-slate-50 rounded-2xl p-4 text-center flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-4xl mb-2">${icon}</div>
+              <div class="font-display font-bold text-slate-900 text-sm">${nombre}</div>
+              <div class="text-xs font-extrabold text-amber-700 mt-1">⭐ ${costo} estrellas</div>
+            </div>
+            <button onclick="${canAfford ? `redeemItem('${nombre.replace(/'/g, "\\'")}', ${costo})` : `showToast('Te faltan estrellas para este premio.')`}" class="w-full py-2 rounded-xl text-xs font-extrabold cursor-pointer ${canAfford ? 'bg-emerald-500 hover:bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">
+              ${canAfford ? 'Canjear' : 'Faltan estrellas'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function redeemItem(name, cost) {
+      if ((currentUser.estrellas_kingcoins || 0) < cost) return;
+      currentUser.estrellas_kingcoins -= cost;
       renderAll();
-      showToast(`¡Canjeaste "${name}"! Muéstralo en tu próxima clase.`);
+      showToast(`¡Solicitaste "${name}"! Avisa a tu teacher por WhatsApp.`);
     }
 
-    function handleLevelResource(fieldKey, label) {
-      if (!isActiveMember()) {
-        openModal('paymentModal');
-        showToast(`Activa tu cuenta para acceder a ${label} 🔒`);
-        return;
-      }
-      const lvl = getCurrentLevelObj();
-      const url = (lvl[fieldKey] || '').trim();
-      if (url && url.startsWith('http')) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        showToast(`Aún no hay enlace de ${label} en la pestaña Niveles para ${lvl.nombre_nivel}.`);
-      }
-    }
+    // Carga desde Google Sheets
+    async function loadFromSheets(manual) {
+      const dot = document.getElementById('syncDot');
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.add('animate-spin');
 
-    function openExternal(url, label) {
-      if (url && url.startsWith('http')) window.open(url, '_blank', 'noopener,noreferrer');
-      else showToast(`Aún no hay enlace configurado para ${label}.`);
-    }
-
-    function openPaymentLink(key, label) {
-      const url = CONFIG[key] || '';
-      if (url && url.startsWith('http')) window.open(url, '_blank', 'noopener,noreferrer');
-      else showToast(`Configura el enlace de ${label} en la pestaña Config.`);
-    }
-
-    function copyClabe() {
-      const clabe = CONFIG.banco_clabe || '';
-      if (!clabe) { showToast('Aún no hay CLABE configurada en la pestaña Config.'); return; }
-      const temp = document.createElement('textarea');
-      temp.value = clabe;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('CLABE copiada al portapapeles ✓');
-    }
-
-    function sendWhatsAppReceipt() {
-      const num = (CONFIG.whatsapp_admin || '').replace(/\D/g, '');
-      if (!num) { showToast('Configura whatsapp_admin en la pestaña Config.'); return; }
-      const msg = encodeURIComponent(`Hola, adjunto mi comprobante de pago para EduKinglish Hub. Código: ${currentUser ? currentUser.codigo_acceso : ''}`);
-      window.open(`https://wa.me/${num}?text=${msg}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function attemptLogin() {
-      const code = document.getElementById('loginCodeInput').value.trim().toUpperCase();
-      const err = document.getElementById('loginError');
-      const found = (DB.Alumnos || []).find(a => (a.codigo_acceso || '').toUpperCase() === code);
-      if (!found) {
-        err.textContent = 'Código no encontrado. Verifica con tu profesor.';
-        err.classList.remove('hidden');
-        return;
-      }
-      err.classList.add('hidden');
-      currentUser = {
-        codigo_acceso: found.codigo_acceso,
-        nombre: found.nombre || 'Alumno',
-        id_nivel: found.id_nivel || 'A1',
-        estatus_pago: found.estatus_pago || 'PENDIENTE',
-        estrellas: parseInt(found.estrellas_kingcoins || '0', 10),
-        racha: parseInt(found.racha_dias || '1', 10),
-        isGuest: false
-      };
-      selectedLevel = currentUser.id_nivel;
-      localStorage.setItem('eduk_session', JSON.stringify(currentUser));
-      const logoutBtn = document.getElementById('logoutBtn');
-      logoutBtn.textContent = 'Salir';
-      logoutBtn.classList.remove('hidden');
-      closeModal('loginModal');
-      renderAll();
-    }
-
-    function enterAsGuest() {
-      currentUser = { codigo_acceso: 'INVITADO', nombre: 'Invitado', id_nivel: 'A1', estatus_pago: 'INVITADO', estrellas: 0, racha: 1, isGuest: true };
-      selectedLevel = 'A1';
-      const logoutBtn = document.getElementById('logoutBtn');
-      logoutBtn.textContent = 'Iniciar sesión';
-      logoutBtn.classList.remove('hidden');
-      closeModal('loginModal');
-      renderAll();
-    }
-
-    function logout() {
-      if (currentUser && !currentUser.isGuest) {
-        localStorage.removeItem('eduk_session');
-        enterAsGuest();
-        showToast('Sesión cerrada.');
-      } else {
-        openModal('loginModal');
-      }
-    }
-
-    function restoreSession() {
       try {
-        const saved = JSON.parse(localStorage.getItem('eduk_session') || 'null');
-        if (saved && saved.codigo_acceso && saved.codigo_acceso !== 'INVITADO') {
-          currentUser = saved;
-          selectedLevel = saved.id_nivel || 'A1';
-          const logoutBtn = document.getElementById('logoutBtn');
-          logoutBtn.textContent = 'Salir';
-          logoutBtn.classList.remove('hidden');
-          renderAll();
-          return;
-        }
-      } catch (e) {}
-      enterAsGuest();
-    }
+        const fetches = TABS.map(tab =>
+          fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`)
+            .then(r => (r.ok ? r.text() : ''))
+            .then(txt => ({ tab, rows: txt ? parseCSV(txt) : [] }))
+            .catch(() => ({ tab, rows: [] }))
+        );
+        const results = await Promise.all(fetches);
+        results.forEach(({ tab, rows }) => {
+          if (rows && rows.length > 0) {
+            DB[tab] = rows;
+          }
+        });
+        buildConfigMap();
 
-    function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
+        // Respaldo: intentar leer primera pestaña del registro general
+        fetch(`https://docs.google.com/spreadsheets/d/${REGISTRO_SHEET_ID}/gviz/tq?tqx=out:csv`)
+          .then(r => (r.ok ? r.text() : ''))
+          .then(txt => { if (txt) registroAlumnos = parseCSV(txt); })
+          .catch(() => {});
 
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 3000);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('admin') === '1') {
-        const adminControls = document.getElementById('adminControls');
-        adminControls.classList.remove('hidden');
-        adminControls.classList.add('flex');
+        if (dot) dot.className = 'inline-block w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white/30';
+        if (manual) showToast('Datos actualizados desde Google Sheets.');
+      } catch (e) {
+        if (dot) dot.className = 'inline-block w-3 h-3 rounded-full bg-rose-400 ring-2 ring-white/30';
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+        renderAll();
       }
-      buildConfigMap();
-      applyConfigImages();
-      restoreSession();
-      loadFromSheets(false);
+    }
 
-      // Registro del Service Worker para habilitar la App instalable (PWA)
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    });
-
-    // Lógica del botón "Instalar App" (Chrome / Android / Escritorio)
-    let deferredPrompt = null;
+    // PWA Install
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -1003,14 +1236,33 @@
       if (btn) btn.classList.remove('hidden');
     });
 
-    async function installPWA() {
+    function installPWA() {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      const btn = document.getElementById('installAppBtn');
-      if (btn) btn.classList.add('hidden');
+      deferredPrompt.userChoice.finally(() => {
+        deferredPrompt = null;
+        const btn = document.getElementById('installAppBtn');
+        if (btn) btn.classList.add('hidden');
+      });
     }
+
+    // Inicio
+    window.onload = function () {
+      try {
+        const saved = localStorage.getItem('ek_user');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && !parsed.isGuest) {
+            currentUser = parsed;
+            selectedLevelId = parsed.id_nivel || 'A1';
+          }
+        }
+      } catch (e) {}
+
+      applyButtonIcons();
+      renderAll();
+      loadFromSheets(false);
+    };
   </script>
 </body>
 </html>
