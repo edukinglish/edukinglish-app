@@ -499,7 +499,9 @@
     function buildConfigMap() {
       CONFIG = {};
       (DB.Config || []).forEach(r => {
-        if (r.Clave) CONFIG[r.Clave.trim()] = (r.Valor || '').trim();
+        const key = (r.Clave || r.clave || '').trim().toLowerCase();
+        const val = (r.Valor || r.valor || '').trim();
+        if (key) CONFIG[key] = val;
       });
     }
 
@@ -672,12 +674,16 @@
       renderAll();
     }
 
-    function setButtonImage(imgId, emojiId, rawUrl) {
+    function setButtonImage(imgId, emojiId, localUrl, fallbackConfigUrl) {
       const img = document.getElementById(imgId);
       const emoji = document.getElementById(emojiId);
       if (!img || !emoji) return;
-      const url = driveToDirectUrl(rawUrl);
+      const url = localUrl || driveToDirectUrl(fallbackConfigUrl);
       if (url) {
+        img.onerror = () => {
+          img.classList.add('hidden');
+          emoji.classList.remove('hidden');
+        };
         img.src = url;
         img.classList.remove('hidden');
         emoji.classList.add('hidden');
@@ -688,34 +694,23 @@
     }
 
     function applyConfigImages() {
-      // El logotipo principal ahora está embebido directamente en SVG en el header para evitar fallos de carga.
-      setButtonImage('btnImgInicio', 'btnEmojiInicio', CONFIG.img_inicio);
-      setButtonImage('btnImgRuta', 'btnEmojiRuta', CONFIG.img_ruta);
-      setButtonImage('btnImgArcade', 'btnEmojiArcade', CONFIG.img_arcade);
-      setButtonImage('btnImgTienda', 'btnEmojiTienda', CONFIG.img_tienda);
-      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', CONFIG.img_speaking);
+      // Íconos locales directos del repositorio (con respaldo automático al emoji)
+      setButtonImage('btnImgInicio', 'btnEmojiInicio', './inicio_icon.jpeg', CONFIG.img_inicio);
+      setButtonImage('btnImgRuta', 'btnEmojiRuta', './route_icon.jpeg', CONFIG.img_ruta);
+      setButtonImage('btnImgArcade', 'btnEmojiArcade', './games_icon.jpeg', CONFIG.img_arcade);
+      setButtonImage('btnImgTienda', 'btnEmojiTienda', './rewards_icon.jpeg', CONFIG.img_tienda);
+      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', './speaking_icon.jpeg', CONFIG.img_speaking);
 
       document.getElementById('payBankName').textContent = CONFIG.banco_nombre || 'Configurar en Sheet';
       document.getElementById('payClabe').textContent = CONFIG.banco_clabe || 'Configurar en Sheet';
     }
 
-    function registerViaWhatsApp() {
-      const num = (CONFIG.whatsapp_admin || '').replace(/\D/g, '');
-      if (!num) {
-        showToast('Configura whatsapp_admin en la pestaña Config de tu Sheet.');
-        return;
-      }
-      const msg = encodeURIComponent('Hola, me gustaría registrarme en EduKinglish Hub.');
-      window.open(`https://wa.me/${num}?text=${msg}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function openSocialLink(configKey, fallbackUrl, event) {
-      if (event) event.preventDefault();
-      const url = (CONFIG[configKey] || fallbackUrl || '').trim();
+    function openSpeakingHubRepo() {
+      const url = (CONFIG.link_speaking_hub || '').trim();
       if (url && url.startsWith('http')) {
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
-        showToast('Enlace de red social no configurado aún.');
+        showToast('Configura link_speaking_hub en la pestaña Config de tu Sheet.');
       }
     }
 
@@ -738,38 +733,41 @@
         return;
       }
       grid.innerHTML = items.map(e => {
-        const isExcl = (e.es_exclusivo || '').toUpperCase() === 'SI';
-        const locked = isExcl && !isActiveMember();
+        const locked = (e.es_exclusivo || '').toUpperCase() === 'SI' && !isActiveMember();
         const done = completedExercises.has(String(e.id));
-        const opts = [e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean);
+        const options = [e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean);
         return `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex flex-col justify-between gap-3">
+          <div class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 bg-slate-50">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${e.titulo || 'Ejercicio'}</span>
-                <span class="text-xs font-extrabold text-amber-600">+⭐ ${e.estrellas || 10}</span>
+                <span class="text-xs font-extrabold text-amber-600">⭐ +${e.estrellas || 0}</span>
               </div>
-              <p class="font-bold text-slate-900 text-sm mt-1">${e.pregunta}</p>
+              <p class="font-display font-bold text-slate-900 mt-1">${e.pregunta || ''}</p>
             </div>
             ${locked
               ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
               : done
-                ? `<div class="w-full py-2 rounded-xl bg-emerald-100 text-emerald-700 text-xs font-bold text-center">✓ Completado</div>`
-                : `<div class="grid grid-cols-1 gap-2">${opts.map(opt => `<button onclick="answerExercise('${String(e.id).replace(/'/g, "\\'")}', '${String(opt).replace(/'/g, "\\'")}', '${String(e.respuesta_correcta || '').replace(/'/g, "\\'")}', ${parseInt(e.estrellas || 10, 10)})" class="w-full text-left px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-xs font-semibold text-slate-800 cursor-pointer transition-colors">${opt}</button>`).join('')}</div>`
+                ? `<div class="w-full py-2.5 rounded-xl bg-emerald-100 text-emerald-700 text-center text-xs font-extrabold">✓ ¡Completado!</div>`
+                : `<div class="grid grid-cols-1 gap-2">${options.map(opt => {
+                    const safeOpt = String(opt).replace(/'/g, "\\'");
+                    const safeAns = String(e.respuesta_correcta || '').replace(/'/g, "\\'");
+                    return `<button onclick="answerExercise('${String(e.id).replace(/'/g, "\\'")}', '${safeOpt}', '${safeAns}', ${parseInt(e.estrellas || 0, 10)})" class="w-full text-left px-4 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-brandBlue text-sm font-semibold text-slate-800 cursor-pointer transition-colors">${opt}</button>`;
+                  }).join('')}</div>`
             }
           </div>`;
       }).join('');
     }
 
-    function answerExercise(id, selected, correct, reward) {
+    function answerExercise(id, selected, correct, stars) {
       if (completedExercises.has(String(id))) return;
       if (selected.trim().toLowerCase() === correct.trim().toLowerCase()) {
         completedExercises.add(String(id));
-        if (currentUser) currentUser.estrellas += reward;
+        currentUser.estrellas += stars;
+        showToast(`¡Correcto! Ganaste ⭐ ${stars} estrellas 🎉`);
         renderAll();
-        showToast(`¡Correcto! Ganaste +${reward} estrellas ⭐`);
       } else {
-        showToast('Respuesta incorrecta. ¡Inténtalo de nuevo!');
+        showToast('Casi lo logras, ¡inténtalo de nuevo! 💪');
       }
     }
 
