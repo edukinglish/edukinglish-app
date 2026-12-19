@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2463EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EduKinglish" />
+  <link rel="manifest" href="manifest.json" />
+  <title>EduKinglish Hub — App de Alumnos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#2463EB',
+            brandBlueDark: '#1A4AC0',
+            brandCoral: '#E05A2B',
+            brandGold: '#FACC15'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #2463EB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .watermark-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      user-select: none;
+    }
+    .watermark-text {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: rgba(20, 62, 175, 0.45);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 relative">
+
+  <!-- Fondo con marca de agua estilo Canva -->
+  <div class="watermark-bg flex flex-col justify-between">
+    <div class="watermark-text text-[22vw] -mt-6 -ml-4">Inglés</div>
+    <div class="watermark-text text-[22vw] -mb-8 text-right -mr-4">Inglés</div>
+  </div>
+
+  <!-- Barra superior FIJA: Logo embebido + Iniciar sesión / Registrarse + Redes sociales -->
+  <header class="sticky top-0 z-40 bg-brandBlue/95 backdrop-blur-md border-b border-white/20 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2">
+      <!-- Fila 1: Logo + Acciones -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Cápsula del Logo fijo (usa ./logo.png local con respaldo SVG si aún no se sube) -->
+        <button onclick="switchTab('inicio')" class="bg-white rounded-full px-3.5 sm:px-4 py-1.5 shadow flex items-center gap-2 shrink-0 cursor-pointer focus:outline-none overflow-hidden">
+          <img src="./logo.png" alt="EduKinglish" class="h-7 sm:h-8 w-auto object-contain rounded-full" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden flex items-center gap-2">
+            <!-- Estatua de la Libertad (SVG inline) -->
+            <svg class="w-5 h-6 text-[#1E4F9A] shrink-0" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v3M8 4l2 2M16 4l-2 2M6 8l3 1M18 8l-3 1" />
+              <path d="M9 12a3 3 0 0 1 6 0v3H9v-3z" />
+              <path d="M7 25l2-10h6l2 10" />
+              <path d="M5 10l4 3M19 10l-4 3" />
+            </svg>
+            <span class="text-[#1E4F9A]/50 font-light">|</span>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#C85A32]">EduKinglish</span>
+            <span class="text-[#1E4F9A]/50 font-light">|</span>
+            <!-- Big Ben (SVG inline) -->
+            <svg class="w-4 h-6 text-[#1E4F9A] shrink-0" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 2L6 9h8L10 2z" />
+              <rect x="6" y="9" width="8" height="8" rx="1" />
+              <circle cx="10" cy="13" r="2.2" />
+              <path d="M7 17v8M10 17v8M13 17v8M5 25h10" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Acciones: Instalar App + Admin oculto + Registrarse (WhatsApp) + Iniciar sesión / Salir -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="installAppBtn" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-500 text-slate-900 transition-colors cursor-pointer text-[11px] font-extrabold shadow">
+            📲 Instalar
+          </button>
+          <div id="adminControls" class="hidden items-center gap-1.5">
+            <button onclick="loadFromSheets(true)" title="Recargar datos desde Google Sheets" class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer flex items-center gap-1 text-[11px] font-bold text-white">
+              <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+            <span id="syncDot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-white/30" title="Estado de conexión"></span>
+          </div>
+          <button id="registerBtn" onclick="registerViaWhatsApp()" class="px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white transition-colors cursor-pointer text-[11px] sm:text-xs font-extrabold shadow whitespace-nowrap">
+            Registrarse
+          </button>
+          <button id="logoutBtn" onclick="logout()" title="Cambiar de alumno / Cerrar sesión" class="px-3 py-1.5 rounded-full bg-white text-brandBlue hover:bg-blue-50 transition-colors cursor-pointer text-[11px] sm:text-xs font-extrabold shadow whitespace-nowrap">
+            Iniciar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Íconos de redes sociales + eslogan compacto -->
+      <div class="flex items-center justify-between gap-2 text-white/90 text-[11px]">
+        <span class="hidden sm:inline font-medium">Inglés fácil de entender, fácil de aprender.</span>
+        <div class="flex items-center gap-2 ml-auto">
+          <a href="https://www.facebook.com/Edukinglish/" onclick="openSocialLink('link_facebook', 'https://www.facebook.com/Edukinglish/', event)" aria-label="Facebook" title="Facebook" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==" onclick="openSocialLink('link_instagram', 'https://www.instagram.com/edukinglish?igsh=MWV3ZThmYzJ5ZHV4YQ==', event)" aria-label="Instagram" title="Instagram" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@edukinglish" onclick="openSocialLink('link_tiktok', 'https://www.tiktok.com/@edukinglish', event)" aria-label="TikTok" title="TikTok" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@Edukinglish" onclick="openSocialLink('link_youtube', 'https://www.youtube.com/@Edukinglish', event)" aria-label="YouTube" title="YouTube" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y" onclick="openSocialLink('link_whatsapp_channel', 'https://whatsapp.com/channel/0029Va9bnlG90x2ytyxIvL0y', event)" aria-label="Canal de WhatsApp" title="Canal de WhatsApp" class="w-7 h-7 rounded-full bg-emerald-500/80 hover:bg-emerald-500 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-20">
+
+    <!-- Barra de navegación alineada en UNA sola fila -->
+    <nav class="mb-4 pb-3 border-b border-white/25">
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+        <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer bg-white text-brandBlue shadow whitespace-nowrap">
+          <span>🏠</span> <span>Inicio</span>
+        </button>
+        <button onclick="switchTab('ruta')" data-tab="ruta" class="nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-white hover:bg-white/15 whitespace-nowrap">
+          <span>📖</span> <span class="sm:hidden">Ruta</span><span class="hidden sm:inline">Ruta de aprendizaje</span>
+        </button>
+        <button onclick="switchTab('arcade')" data-tab="arcade" class="nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-white hover:bg-white/15 whitespace-nowrap">
+          <span>🎮</span> <span>Arcade</span>
+        </button>
+        <button onclick="switchTab('tienda')" data-tab="tienda" class="nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-white hover:bg-white/15 whitespace-nowrap">
+          <span>🪙</span> <span>Tienda</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Franja de estado del alumno (registrado o Invitado) inmediatamente debajo del menú -->
+    <div class="mb-5 bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-sm sm:text-base font-bold">¡Hola, <span id="heroStudentName" class="underline decoration-amber-300 decoration-2">Invitado</span>!</span>
+        <span id="studentPlanBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900">
+          Modo Invitado
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="headerStatusBadge" onclick="openModal('paymentModal')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer bg-amber-400 text-slate-900">
+          🔒 Activar
+        </button>
+        <div class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold flex items-center gap-1">
+          <span>🔥</span> <span id="headerStreak">0</span>d
+        </div>
+        <div class="px-2.5 py-1 rounded-full bg-white text-slate-900 text-[11px] font-extrabold flex items-center gap-1 shadow">
+          <span>⭐</span> <span id="headerCoins">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA: INICIO -->
+    <section id="tab-inicio" class="tab-view space-y-5">
+      <!-- Sección: Tu Espacio EduKinglish (5 botones circulares grandes incluyendo Speaking Hub) -->
+      <div class="pt-1 pb-2">
+        <h3 class="font-display font-bold text-white text-xl sm:text-2xl mb-4">Tu Espacio EduKinglish</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 text-center">
+          <!-- Inicio -->
+          <button onclick="switchTab('inicio')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-sky-300 to-blue-600 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgInicio" src="" alt="Inicio" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiInicio">🏠</span>
+            </div>
+            <span class="mt-2 font-display font-bold text-white text-sm sm:text-base">Inicio</span>
+            <span class="text-white/80 text-xs">Panel principal</span>
+          </button>
+
+          <!-- Ruta y Vocabulario -->
+          <button onclick="switchTab('ruta')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-emerald-300 to-teal-500 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgRuta" src="" alt="Ruta y Vocabulario" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiRuta">📚</span>
+            </div>
+            <span class="mt-2 font-display font-bold text-white text-sm sm:text-base">Ruta y Vocabulario</span>
+            <span class="text-white/80 text-xs">Ejercicios y flashcards</span>
+          </button>
+
+          <!-- Arcade -->
+          <button onclick="switchTab('arcade')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgArcade" src="" alt="Arcade" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiArcade">🎮</span>
+            </div>
+            <span class="mt-2 font-display font-bold text-white text-sm sm:text-base">Arcade</span>
+            <span class="text-white/80 text-xs">Juegos y lecturas</span>
+          </button>
+
+          <!-- Tienda -->
+          <button onclick="switchTab('tienda')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgTienda" src="" alt="Tienda" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiTienda">🏆</span>
+            </div>
+            <span class="mt-2 font-display font-bold text-white text-sm sm:text-base">Tienda</span>
+            <span class="text-white/80 text-xs">Canjea tus estrellas</span>
+          </button>
+
+          <!-- Speaking Hub (Repositorio para invitados / Sesión en vivo directa para alumnos activos) -->
+          <button onclick="openSpeakingHubSmart()" class="group flex flex-col items-center cursor-pointer focus:outline-none col-span-2 sm:col-span-1">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-300 to-brandCoral border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgSpeaking" src="" alt="Speaking Hub" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiSpeaking">🎙️</span>
+            </div>
+            <span class="mt-2 font-display font-bold text-white text-sm sm:text-base">Speaking Hub</span>
+            <span id="btnSubSpeaking" class="text-white/80 text-xs">Acceso independiente →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel de Niveles y Material del nivel -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <div class="relative shrink-0">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-blue-100 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+                <img id="heroCharImg" src="" alt="Personaje" class="w-full h-full object-cover hidden" />
+                <span id="heroCharEmoji" class="text-5xl">🐶</span>
+              </div>
+              <span id="heroLevelPill" class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-brandCoral text-white text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap shadow">
+                A1 - Explorers
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-2xl text-slate-900">Panel de Niveles</h2>
+              <p id="heroLevelDesc" class="text-slate-600 text-sm sm:text-base">
+                Nivel: <strong class="text-slate-900">A1 - Explorers (Dogito)</strong> • Horario: Lun y Mié 4:00 PM
+              </p>
+              <div id="levelSelector" class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Tarjetas de Estrellas y Racha -->
+          <div class="flex md:flex-col gap-3 w-full md:w-40 shrink-0">
+            <div class="flex-1 bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-bold tracking-wider text-amber-700 uppercase">Estrellas</div>
+              <div class="font-display font-bold text-2xl text-slate-900 flex items-center justify-center gap-1 mt-0.5">
+                <span>⭐</span> <span id="dashCoins">0</span>
+              </div>
+            </div>
+            <div class="flex-1 bg-orange-50 border border-orange-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-bold tracking-wider text-orange-700 uppercase">Racha</div>
+              <div class="font-display font-bold text-2xl text-slate-900 flex items-center justify-center gap-1 mt-0.5">
+                <span>🔥</span> <span id="dashStreak">0</span> <span class="text-sm font-semibold text-slate-500">días</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acceso rápido a Diapositivas y Grabaciones del nivel -->
+        <div id="quickResourcesBar" class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-slate-600 text-xs sm:text-sm font-semibold">
+            Material de tu nivel (<span id="quickBarLevelName" class="font-bold text-slate-900">A1 - Explorers</span>):
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="handleLevelResource('link_slides', 'Diapositivas de la Clase')" class="quick-res-btn bg-slate-100 hover:bg-slate-200 text-slate-900 px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
+              <span>📊</span> Diapositivas
+              <span class="res-lock-icon text-xs">🔒</span>
+            </button>
+            <button onclick="handleLevelResource('link_grabaciones', 'Grabaciones de Sesiones')" class="quick-res-btn bg-slate-100 hover:bg-slate-200 text-slate-900 px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
+              <span>🎬</span> Grabaciones
+              <span class="res-lock-icon text-xs">🔒</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner de Clase en vivo (Google Meet) — visible SOLO para alumnos con acceso ACTIVO -->
+      <div id="liveClassBanner" class="hidden glass-card border border-white/25 rounded-3xl p-5 shadow-lg flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl shadow shrink-0">
+            <span id="meetIconEmoji">🎥</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Clase en vivo (Google Meet)</h3>
+            <p id="meetBannerDesc" class="text-white/85 text-sm">Sala de tu nivel • Horario regular</p>
+          </div>
+        </div>
+        <button id="meetActionBtn" onclick="handleLevelResource('link_meet', 'Clase en vivo (Google Meet)')" class="w-full sm:w-auto bg-brandCoral hover:bg-[#c94c20] text-white font-display font-bold text-sm px-6 py-3 rounded-full shadow-lg cursor-pointer shrink-0 transition-colors">
+          Entrar a mi clase en vivo →
+        </button>
+      </div>
+
+      <!-- Banner de cuenta limitada -->
+      <div id="pendingBanner" class="bg-amber-400 rounded-3xl p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <span class="text-2xl shrink-0">🔒</span>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-lg">Tu cuenta está en modo limitado</h3>
+            <p class="text-slate-800 text-sm">Activa tu suscripción para entrar a clases en vivo, Diapositivas, Grabaciones y ejercicios exclusivos.</p>
+          </div>
+        </div>
+        <button onclick="openModal('paymentModal')" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-sm px-6 py-3 rounded-full shadow cursor-pointer shrink-0">
+          Activar mi cuenta / Pagar →
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA: RUTA Y VOCABULARIO -->
+    <section id="tab-ruta" class="tab-view hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-xl">
+        <h2 class="font-display font-bold text-2xl text-slate-900 mb-1">Ejercicios del Nivel</h2>
+        <p class="text-slate-500 text-sm mb-4">Completa los retos para ganar estrellas (King-Coins).</p>
+        <div id="exercisesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-xl">
+        <h2 class="font-display font-bold text-2xl text-slate-900 mb-1">Vocabulario y Flashcards</h2>
+        <p class="text-slate-500 text-sm mb-4">Toca el ícono de bocina para escuchar la pronunciación en inglés.</p>
+        <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VISTA: ARCADE -->
+    <section id="tab-arcade" class="tab-view hidden">
+      <div class="bg-white rounded-3xl p-6 shadow-xl">
+        <h2 class="font-display font-bold text-2xl text-slate-900 mb-1">Arcade & Material Exclusivo</h2>
+        <p class="text-slate-500 text-sm mb-4">Juegos interactivos, lecturas y recursos de apoyo.</p>
+        <div id="arcadeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VISTA: TIENDA -->
+    <section id="tab-tienda" class="tab-view hidden">
+      <div class="bg-white rounded-3xl p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-slate-900">Tienda de Recompensas</h2>
+            <p class="text-slate-500 text-sm">Canjea tus estrellas acumuladas por premios.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-full font-display font-bold text-slate-900">
+            Tus estrellas: ⭐ <span id="storeCoins">0</span>
+          </div>
+        </div>
+        <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: INICIO DE SESIÓN -->
+  <div id="loginModal" class="fixed inset-0 z-50 bg-brandBlue/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600 cursor-pointer">✕</button>
+      <div class="font-display font-bold text-3xl text-brandCoral">EduKinglish Hub</div>
+      <p class="text-slate-600 text-sm">Ingresa tu código de alumno para desbloquear tu nivel, clases en vivo y estrellas.</p>
+      <div class="space-y-3 text-left">
+        <label class="block text-xs font-bold uppercase text-slate-500">Código de acceso</label>
+        <input id="loginCodeInput" type="text" placeholder="Ej. EDU-001" class="w-full border-2 border-slate-200 focus:border-brandBlue outline-none rounded-2xl px-4 py-3 font-bold text-slate-800 uppercase" />
+        <p id="loginError" class="text-xs font-bold text-rose-600 hidden"></p>
+      </div>
+      <button onclick="attemptLogin()" class="w-full bg-brandBlue hover:bg-brandBlueDark text-white font-display font-bold py-3.5 rounded-2xl shadow-lg cursor-pointer transition-colors">
+        Entrar a mi cuenta
+      </button>
+      <button onclick="enterAsGuest()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-sm cursor-pointer transition-colors">
+        Explorar como Invitado
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: PAGOS -->
+  <div id="paymentModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 relative">
+      <button onclick="closeModal('paymentModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      <div>
+        <h3 class="font-display font-bold text-2xl text-slate-900">Activa tu suscripción</h3>
+        <p class="text-slate-500 text-sm">Elige tu método de pago preferido para desbloquear todo el contenido.</p>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="openPaymentLink('link_tdc', 'pago con tarjeta')" class="w-full bg-brandBlue hover:bg-brandBlueDark text-white font-bold py-3.5 px-5 rounded-2xl flex items-center justify-between cursor-pointer shadow">
+          <span>💳 Pagar con Tarjeta (TDC / TDD)</span>
+          <span>→</span>
+        </button>
+        <button onclick="openPaymentLink('link_paypal', 'PayPal')" class="w-full bg-[#0070BA] hover:bg-[#005C99] text-white font-bold py-3.5 px-5 rounded-2xl flex items-center justify-between cursor-pointer shadow">
+          <span>🅿️ Pagar con PayPal</span>
+          <span>→</span>
+        </button>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div class="font-bold text-sm text-slate-800">🏦 Transferencia Bancaria (SPEI)</div>
+          <div class="text-xs text-slate-600">Banco: <strong id="payBankName">Configurar en Sheet</strong></div>
+          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <code id="payClabe" class="text-xs sm:text-sm font-bold text-slate-800">Configurar en Sheet</code>
+            <button onclick="copyClabe()" class="text-xs font-bold bg-slate-900 text-white px-3 py-1.5 rounded-lg cursor-pointer">Copiar</button>
+          </div>
+          <button onclick="sendWhatsAppReceipt()" class="w-full mt-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+            Enviar comprobante por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    const SHEET_ID = '1IBQGwMQRMq01k-1mWzT9RS0jbMtmrZmjVpvufSIyggc';
+    const TABS = ['Config', 'Niveles', 'Alumnos', 'Ejercicios', 'Vocabulario', 'Arcade_Material', 'Tienda'];
+
+    const FALLBACK_DB = {
+      Config: [
+        { Clave: 'logo_url', Valor: '' },
+        { Clave: 'img_inicio', Valor: '' },
+        { Clave: 'img_ruta', Valor: '' },
+        { Clave: 'img_arcade', Valor: '' },
+        { Clave: 'img_tienda', Valor: '' },
+        { Clave: 'img_speaking', Valor: '' },
+        { Clave: 'link_speaking_hub', Valor: '' },
+        { Clave: 'link_tdc', Valor: '' },
+        { Clave: 'link_paypal', Valor: '' },
+        { Clave: 'banco_clabe', Valor: '' },
+        { Clave: 'banco_nombre', Valor: '' },
+        { Clave: 'whatsapp_admin', Valor: '' }
+      ],
+      Niveles: [
+        { id_nivel: 'A1', nombre_nivel: 'A1 - Explorers', personaje: 'Dogito', img_personaje: '', horario: 'Lun y Mié 4:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
+        { id_nivel: 'A2', nombre_nivel: 'A2 - Detectives', personaje: 'Mooney', img_personaje: '', horario: 'Mar y Jue 5:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
+        { id_nivel: 'B1', nombre_nivel: 'B1 - Leaders', personaje: 'Kingly', img_personaje: '', horario: 'Lun y Mié 6:00 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' },
+        { id_nivel: 'B2', nombre_nivel: 'B2 - Pathfinders', personaje: 'Pathfinders', img_personaje: '', horario: 'Mar y Jue 8:30 PM', link_meet: '', link_slides: '', link_grabaciones: '', activo: 'SI' }
+      ],
+      Alumnos: [
+        { codigo_acceso: 'EDU-001', nombre: 'Alumno Demo Activo', id_nivel: 'A1', estatus_pago: 'ACTIVO', estrellas_kingcoins: '120', racha_dias: '5' },
+        { codigo_acceso: 'EDU-002', nombre: 'Alumno Demo Pendiente', id_nivel: 'A2', estatus_pago: 'PENDIENTE', estrellas_kingcoins: '40', racha_dias: '1' }
+      ],
+      Ejercicios: [
+        { id: '1', id_nivel: 'A1', titulo: 'Saludos básicos', pregunta: '¿Cómo se dice "Buenos días" en inglés?', opcion_a: 'Good night', opcion_b: 'Good morning', opcion_c: 'Good afternoon', respuesta_correcta: 'Good morning', estrellas: '10', es_exclusivo: 'NO' },
+        { id: '2', id_nivel: 'A1', titulo: 'Verbo To Be', pregunta: 'She ___ my best friend.', opcion_a: 'am', opcion_b: 'is', opcion_c: 'are', respuesta_correcta: 'is', estrellas: '10', es_exclusivo: 'NO' },
+        { id: '3', id_nivel: 'A1', titulo: 'Pronombres', pregunta: '___ are playing soccer in the park.', opcion_a: 'He', opcion_b: 'She', opcion_c: 'They', respuesta_correcta: 'They', estrellas: '10', es_exclusivo: 'SI' }
+      ],
+      Vocabulario: [
+        { id_nivel: 'A1', categoria: 'Saludos', ingles: 'Hello', espanol: 'Hola', ejemplo: 'Hello, how are you?' },
+        { id_nivel: 'A1', categoria: 'Verbos', ingles: 'To play', espanol: 'Jugar', ejemplo: 'Kids like to play outside.' }
+      ],
+      Arcade_Material: [
+        { titulo: 'Edukinglish Quest', tipo: 'JUEGO', id_nivel: 'A1', url_recurso: '', es_exclusivo: 'NO' },
+        { titulo: 'Moneypoly', tipo: 'JUEGO', id_nivel: 'A2', url_recurso: '', es_exclusivo: 'SI' }
+      ],
+      Tienda: [
+        { id: '1', premio: 'Insignia Explorador Dorado', costo_estrellas: '50', descripcion: 'Insignia digital para tu perfil de alumno', disponible: 'SI' },
+        { id: '2', premio: 'Pista Extra en Arcade', costo_estrellas: '30', descripcion: 'Desbloquea una ayuda en los minijuegos', disponible: 'SI' }
+      ]
+    };
+
+    let DB = JSON.parse(JSON.stringify(FALLBACK_DB));
+    let CONFIG = {};
+    let currentUser = null;
+    let selectedLevel = 'A1';
+    let completedExercises = new Set();
+
+    function driveToDirectUrl(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      // Extrae el ID de Google Drive desde formatos /d/ID/ o ?id=ID
+      let id = '';
+      const m1 = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m1) id = m1[1];
+      else if (m2) id = m2[1];
+      // Usa el endpoint thumbnail de Drive (evita el bloqueo actual de uc?export=view)
+      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : trimmed;
+    }
+
+    function buildConfigMap() {
+      CONFIG = {};
+      (DB.Config || []).forEach(r => {
+        if (r.Clave) CONFIG[r.Clave.trim()] = (r.Valor || '').trim();
+      });
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (c === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (c === '"') { inQuotes = !inQuotes; }
+        else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (c === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += c; }
+      }
+      if (cell !== '' || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== '')) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (r[idx] !== undefined ? r[idx] : '').trim());
+        return obj;
+      });
+    }
+
+    window.loadFromSheets = async function(isManual = false) {
+      const syncIcon = document.getElementById('syncIcon');
+      const syncDot = document.getElementById('syncDot');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+      if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-amber-300 ring-2 ring-white/30';
+
+      try {
+        const results = await Promise.all(
+          TABS.map(async tab => {
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error(tab);
+            return { tab, data: parseCSV(await res.text()) };
+          })
+        );
+        results.forEach(({ tab, data }) => {
+          if (data && data.length > 0) DB[tab] = data;
+        });
+        buildConfigMap();
+        applyConfigImages();
+        renderAll();
+        if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white/30';
+        if (isManual) showToast('Datos actualizados desde Google Sheets ✓');
+      } catch (e) {
+        if (syncDot) syncDot.className = 'inline-block w-3 h-3 rounded-full bg-rose-400 ring-2 ring-white/30';
+        if (isManual) showToast('No se pudo conectar al Sheet. Verifica permiso de Lector.');
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+      }
+    };
+
+    function isActiveMember() {
+      return currentUser && (currentUser.estatus_pago || '').toUpperCase() === 'ACTIVO';
+    }
+
+    function getCurrentLevelObj() {
+      return (DB.Niveles || []).find(l => l.id_nivel === selectedLevel) || DB.Niveles[0];
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer bg-white text-brandBlue shadow whitespace-nowrap';
+        } else {
+          btn.className = 'nav-btn px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-white hover:bg-white/15 whitespace-nowrap';
+        }
+      });
+    }
+
+    function renderAll() {
+      if (!currentUser) return;
+      const lvl = getCurrentLevelObj();
+      const active = isActiveMember();
+
+      document.getElementById('headerCoins').textContent = currentUser.estrellas;
+      document.getElementById('dashCoins').textContent = currentUser.estrellas;
+      document.getElementById('storeCoins').textContent = currentUser.estrellas;
+      document.getElementById('headerStreak').textContent = currentUser.racha;
+      document.getElementById('dashStreak').textContent = currentUser.racha;
+      document.getElementById('heroStudentName').textContent = currentUser.nombre;
+      document.getElementById('heroLevelPill').textContent = lvl.nombre_nivel;
+      document.getElementById('quickBarLevelName').textContent = lvl.nombre_nivel;
+      document.getElementById('heroLevelDesc').innerHTML = `Nivel: <strong class="text-slate-900">${lvl.nombre_nivel}${lvl.personaje ? ` (${lvl.personaje})` : ''}</strong> • Horario: ${lvl.horario || 'Por confirmar'}`;
+
+      const charImg = document.getElementById('heroCharImg');
+      const charEmoji = document.getElementById('heroCharEmoji');
+      const pUrl = driveToDirectUrl(lvl.img_personaje);
+      if (pUrl) {
+        charImg.src = pUrl;
+        charImg.classList.remove('hidden');
+        charEmoji.classList.add('hidden');
+      } else {
+        const emojis = { A1: '🐶', A2: '🦊', B1: '🦁', B2: '🦅' };
+        charEmoji.textContent = emojis[lvl.id_nivel] || '👑';
+        charImg.classList.add('hidden');
+        charEmoji.classList.remove('hidden');
+      }
+
+      const statusBadge = document.getElementById('headerStatusBadge');
+      const planBadge = document.getElementById('studentPlanBadge');
+      const liveClassBanner = document.getElementById('liveClassBanner');
+      const btnSubSpeaking = document.getElementById('btnSubSpeaking');
+      const meetIconEmoji = document.getElementById('meetIconEmoji');
+      const meetBannerDesc = document.getElementById('meetBannerDesc');
+      const meetActionBtn = document.getElementById('meetActionBtn');
+      if (active) {
+        statusBadge.textContent = '✓ ACTIVO';
+        statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-emerald-400 text-slate-900';
+        planBadge.textContent = '✓ Plan Activo';
+        planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+        document.getElementById('pendingBanner').classList.add('hidden');
+        if (liveClassBanner) {
+          liveClassBanner.classList.remove('hidden');
+          liveClassBanner.classList.add('flex');
+        }
+        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Sesión en vivo →';
+        if (meetIconEmoji) meetIconEmoji.textContent = '🎥';
+        if (meetBannerDesc) meetBannerDesc.textContent = `Sala de ${lvl.nombre_nivel} • ${lvl.horario || 'Horario regular'}`;
+        if (meetActionBtn) meetActionBtn.textContent = 'Entrar a mi clase en vivo →';
+      } else {
+        statusBadge.textContent = '🔒 Activar cuenta';
+        statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-900';
+        planBadge.textContent = currentUser.isGuest ? 'Modo Invitado' : `Estatus: ${currentUser.estatus_pago}`;
+        planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        document.getElementById('pendingBanner').classList.remove('hidden');
+        if (liveClassBanner) {
+          liveClassBanner.classList.add('hidden');
+          liveClassBanner.classList.remove('flex');
+        }
+        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Acceso independiente →';
+        if (meetIconEmoji) meetIconEmoji.textContent = '🔒';
+        if (meetBannerDesc) meetBannerDesc.textContent = 'Disponible solo para alumnos activos.';
+        if (meetActionBtn) meetActionBtn.textContent = '🔒 Desbloquear clase en vivo';
+      }
+
+      document.querySelectorAll('#quickResourcesBar .res-lock-icon').forEach(el => {
+        el.textContent = active ? '→' : '🔒';
+      });
+
+      renderLevelSelector();
+      renderExercises();
+      renderVocab();
+      renderArcade();
+      renderStore();
+    }
+
+    function renderLevelSelector() {
+      const wrap = document.getElementById('levelSelector');
+      wrap.innerHTML = (DB.Niveles || []).map(l => {
+        const isSel = l.id_nivel === selectedLevel;
+        return `<button onclick="selectLevel('${l.id_nivel}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${isSel ? 'bg-brandBlue text-white shadow' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${l.id_nivel} ${l.personaje || ''}</button>`;
+      }).join('');
+    }
+
+    function selectLevel(id) {
+      selectedLevel = id;
+      renderAll();
+    }
+
+    function setButtonImage(imgId, emojiId, rawUrl) {
+      const img = document.getElementById(imgId);
+      const emoji = document.getElementById(emojiId);
+      if (!img || !emoji) return;
+      const url = driveToDirectUrl(rawUrl);
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        emoji.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        emoji.classList.remove('hidden');
+      }
+    }
+
+    function applyConfigImages() {
+      // El logotipo principal ahora está embebido directamente en SVG en el header para evitar fallos de carga.
+      setButtonImage('btnImgInicio', 'btnEmojiInicio', CONFIG.img_inicio);
+      setButtonImage('btnImgRuta', 'btnEmojiRuta', CONFIG.img_ruta);
+      setButtonImage('btnImgArcade', 'btnEmojiArcade', CONFIG.img_arcade);
+      setButtonImage('btnImgTienda', 'btnEmojiTienda', CONFIG.img_tienda);
+      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', CONFIG.img_speaking);
+
+      document.getElementById('payBankName').textContent = CONFIG.banco_nombre || 'Configurar en Sheet';
+      document.getElementById('payClabe').textContent = CONFIG.banco_clabe || 'Configurar en Sheet';
+    }
+
+    function registerViaWhatsApp() {
+      const num = (CONFIG.whatsapp_admin || '').replace(/\D/g, '');
+      if (!num) {
+        showToast('Configura whatsapp_admin en la pestaña Config de tu Sheet.');
+        return;
+      }
+      const msg = encodeURIComponent('Hola, me gustaría registrarme en EduKinglish Hub.');
+      window.open(`https://wa.me/${num}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSocialLink(configKey, fallbackUrl, event) {
+      if (event) event.preventDefault();
+      const url = (CONFIG[configKey] || fallbackUrl || '').trim();
+      if (url && url.startsWith('http')) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Enlace de red social no configurado aún.');
+      }
+    }
+
+    function openSpeakingHubSmart() {
+      if (isActiveMember()) {
+        // Alumnos de Missions activos entran directo a su sesión en vivo sin doble registro
+        handleLevelResource('link_meet', 'Speaking Hub (Sesión en vivo)');
+      } else {
+        // Invitados van al repositorio independiente de Speaking Hub
+        openSpeakingHubRepo();
+      }
+    }
+
+    function renderExercises() {
+      const grid = document.getElementById('exercisesGrid');
+      if (!grid) return;
+      const items = (DB.Ejercicios || []).filter(e => e.id_nivel === selectedLevel);
+      if (!items.length) {
+        grid.innerHTML = `<p class="text-slate-500 text-sm">Aún no hay ejercicios cargados para ${selectedLevel}.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map(e => {
+        const isExcl = (e.es_exclusivo || '').toUpperCase() === 'SI';
+        const locked = isExcl && !isActiveMember();
+        const done = completedExercises.has(String(e.id));
+        const opts = [e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean);
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${e.titulo || 'Ejercicio'}</span>
+                <span class="text-xs font-extrabold text-amber-600">+⭐ ${e.estrellas || 10}</span>
+              </div>
+              <p class="font-bold text-slate-900 text-sm mt-1">${e.pregunta}</p>
+            </div>
+            ${locked
+              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
+              : done
+                ? `<div class="w-full py-2 rounded-xl bg-emerald-100 text-emerald-700 text-xs font-bold text-center">✓ Completado</div>`
+                : `<div class="grid grid-cols-1 gap-2">${opts.map(opt => `<button onclick="answerExercise('${String(e.id).replace(/'/g, "\\'")}', '${String(opt).replace(/'/g, "\\'")}', '${String(e.respuesta_correcta || '').replace(/'/g, "\\'")}', ${parseInt(e.estrellas || 10, 10)})" class="w-full text-left px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-xs font-semibold text-slate-800 cursor-pointer transition-colors">${opt}</button>`).join('')}</div>`
+            }
+          </div>`;
+      }).join('');
+    }
+
+    function answerExercise(id, selected, correct, reward) {
+      if (completedExercises.has(String(id))) return;
+      if (selected.trim().toLowerCase() === correct.trim().toLowerCase()) {
+        completedExercises.add(String(id));
+        if (currentUser) currentUser.estrellas += reward;
+        renderAll();
+        showToast(`¡Correcto! Ganaste +${reward} estrellas ⭐`);
+      } else {
+        showToast('Respuesta incorrecta. ¡Inténtalo de nuevo!');
+      }
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById('vocabGrid');
+      const items = (DB.Vocabulario || []).filter(v => v.id_nivel === selectedLevel);
+      if (!items.length) {
+        grid.innerHTML = `<p class="text-slate-500 text-sm">Aún no hay vocabulario cargado para ${selectedLevel}.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map(v => `
+        <div class="border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-2 bg-slate-50">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-brandBlue">${v.categoria}</div>
+              <div class="font-display font-bold text-lg text-slate-900">${v.ingles}</div>
+              <div class="text-sm text-slate-600">${v.espanol}</div>
+            </div>
+            <button onclick="speak('${(v.ingles || '').replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer shadow-sm" title="Escuchar">🔊</button>
+          </div>
+          <p class="text-xs italic text-slate-500">"${v.ejemplo || ''}"</p>
+        </div>`).join('');
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        speechSynthesis.speak(u);
+      }
+    }
+
+    function renderArcade() {
+      const grid = document.getElementById('arcadeGrid');
+      const items = DB.Arcade_Material || [];
+      grid.innerHTML = items.map(a => {
+        const locked = (a.es_exclusivo || '').toUpperCase() === 'SI' && !isActiveMember();
+        return `
+          <div class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 bg-slate-50">
+            <div>
+              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${a.tipo}</span>
+              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">${a.titulo}</h3>
+              <p class="text-xs text-slate-500">Nivel recomendado: ${a.id_nivel}</p>
+            </div>
+            ${locked
+              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
+              : `<button onclick="openExternal('${a.url_recurso || ''}', '${a.titulo.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-brandCoral hover:bg-[#c94c20] text-white text-xs font-bold cursor-pointer">Abrir ${a.tipo === 'JUEGO' ? 'juego' : 'material'} →</button>`
+            }
+          </div>`;
+      }).join('');
+    }
+
+    function renderStore() {
+      const grid = document.getElementById('storeGrid');
+      const items = (DB.Tienda || []).filter(t => (t.disponible || 'SI').toUpperCase() === 'SI');
+      grid.innerHTML = items.map(t => `
+        <div class="border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-50">
+          <div>
+            <div class="text-2xl mb-1">🎁</div>
+            <h3 class="font-display font-bold text-slate-900">${t.premio}</h3>
+            <p class="text-xs text-slate-500 mt-1">${t.descripcion || ''}</p>
+          </div>
+          <button onclick="redeemPrize('${t.premio.replace(/'/g, "\\'")}', ${parseInt(t.costo_estrellas || 0, 10)})" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold cursor-pointer">
+            Canjear por ⭐ ${t.costo_estrellas}
+          </button>
+        </div>`).join('');
+    }
+
+    function redeemPrize(name, cost) {
+      if (currentUser.estrellas < cost) {
+        showToast('Aún no tienes suficientes estrellas para este premio.');
+        return;
+      }
+      currentUser.estrellas -= cost;
+      renderAll();
+      showToast(`¡Canjeaste "${name}"! Muéstralo en tu próxima clase.`);
+    }
+
+    function handleLevelResource(fieldKey, label) {
+      if (!isActiveMember()) {
+        openModal('paymentModal');
+        showToast(`Activa tu cuenta para acceder a ${label} 🔒`);
+        return;
+      }
+      const lvl = getCurrentLevelObj();
+      const url = (lvl[fieldKey] || '').trim();
+      if (url && url.startsWith('http')) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(`Aún no hay enlace de ${label} en la pestaña Niveles para ${lvl.nombre_nivel}.`);
+      }
+    }
+
+    function openExternal(url, label) {
+      if (url && url.startsWith('http')) window.open(url, '_blank', 'noopener,noreferrer');
+      else showToast(`Aún no hay enlace configurado para ${label}.`);
+    }
+
+    function openPaymentLink(key, label) {
+      const url = CONFIG[key] || '';
+      if (url && url.startsWith('http')) window.open(url, '_blank', 'noopener,noreferrer');
+      else showToast(`Configura el enlace de ${label} en la pestaña Config.`);
+    }
+
+    function copyClabe() {
+      const clabe = CONFIG.banco_clabe || '';
+      if (!clabe) { showToast('Aún no hay CLABE configurada en la pestaña Config.'); return; }
+      const temp = document.createElement('textarea');
+      temp.value = clabe;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('CLABE copiada al portapapeles ✓');
+    }
+
+    function sendWhatsAppReceipt() {
+      const num = (CONFIG.whatsapp_admin || '').replace(/\D/g, '');
+      if (!num) { showToast('Configura whatsapp_admin en la pestaña Config.'); return; }
+      const msg = encodeURIComponent(`Hola, adjunto mi comprobante de pago para EduKinglish Hub. Código: ${currentUser ? currentUser.codigo_acceso : ''}`);
+      window.open(`https://wa.me/${num}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function attemptLogin() {
+      const code = document.getElementById('loginCodeInput').value.trim().toUpperCase();
+      const err = document.getElementById('loginError');
+      const found = (DB.Alumnos || []).find(a => (a.codigo_acceso || '').toUpperCase() === code);
+      if (!found) {
+        err.textContent = 'Código no encontrado. Verifica con tu profesor.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      currentUser = {
+        codigo_acceso: found.codigo_acceso,
+        nombre: found.nombre || 'Alumno',
+        id_nivel: found.id_nivel || 'A1',
+        estatus_pago: found.estatus_pago || 'PENDIENTE',
+        estrellas: parseInt(found.estrellas_kingcoins || '0', 10),
+        racha: parseInt(found.racha_dias || '1', 10),
+        isGuest: false
+      };
+      selectedLevel = currentUser.id_nivel;
+      localStorage.setItem('eduk_session', JSON.stringify(currentUser));
+      const logoutBtn = document.getElementById('logoutBtn');
+      logoutBtn.textContent = 'Salir';
+      logoutBtn.classList.remove('hidden');
+      closeModal('loginModal');
+      renderAll();
+    }
+
+    function enterAsGuest() {
+      currentUser = { codigo_acceso: 'INVITADO', nombre: 'Invitado', id_nivel: 'A1', estatus_pago: 'INVITADO', estrellas: 0, racha: 1, isGuest: true };
+      selectedLevel = 'A1';
+      const logoutBtn = document.getElementById('logoutBtn');
+      logoutBtn.textContent = 'Iniciar sesión';
+      logoutBtn.classList.remove('hidden');
+      closeModal('loginModal');
+      renderAll();
+    }
+
+    function logout() {
+      if (currentUser && !currentUser.isGuest) {
+        localStorage.removeItem('eduk_session');
+        enterAsGuest();
+        showToast('Sesión cerrada.');
+      } else {
+        openModal('loginModal');
+      }
+    }
+
+    function restoreSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('eduk_session') || 'null');
+        if (saved && saved.codigo_acceso && saved.codigo_acceso !== 'INVITADO') {
+          currentUser = saved;
+          selectedLevel = saved.id_nivel || 'A1';
+          const logoutBtn = document.getElementById('logoutBtn');
+          logoutBtn.textContent = 'Salir';
+          logoutBtn.classList.remove('hidden');
+          renderAll();
+          return;
+        }
+      } catch (e) {}
+      enterAsGuest();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        const adminControls = document.getElementById('adminControls');
+        adminControls.classList.remove('hidden');
+        adminControls.classList.add('flex');
+      }
+      buildConfigMap();
+      applyConfigImages();
+      restoreSession();
+      loadFromSheets(false);
+
+      // Registro del Service Worker para habilitar la App instalable (PWA)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+
+    // Lógica del botón "Instalar App" (Chrome / Android / Escritorio)
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
